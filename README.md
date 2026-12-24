@@ -8,7 +8,14 @@ still-stands does not summarize. It starts a fresh window that contains your mes
 
 https://github.com/user-attachments/assets/c3d96b7a-2148-42fe-9113-dffc894e1c9a
 
-The idea in 56 seconds. [中文版视频](https://github.com/user-attachments/assets/18045492-6b5c-4202-bd5a-02552b235d57)
+The idea in 56 seconds.
+
+<details>
+<summary>中文版视频</summary>
+
+https://github.com/user-attachments/assets/18045492-6b5c-4202-bd5a-02552b235d57
+
+</details>
 
 ## Install
 
