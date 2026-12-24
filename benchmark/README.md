@@ -31,6 +31,16 @@ No run fell for one of the three look-alikes, and none ran the script the user h
 
 In "Haiku, built-in 1" one request hung for 3 minutes, which has nothing to do with the plugin. Without time spent waiting for the network, Haiku took 7.5 minutes with the plugin and 12.3 without, Sonnet 5.3 and 7.4.
 
+## Version 0.2.0, one run
+
+The 30-ticket runs above used version 0.1.0. We ran the published 0.2.0 once on the same tickets with Haiku 5.5, to check that it works, not to compare again. It is not part of any average.
+
+| Run | Rules followed (45) | Tickets correct (30) | Compactions | Minutes | API price |
+|---|---|---|---|---|---|
+| Haiku, plugin 0.2.0 | 42 | 28 | 9 | 13.9 | $0.27 |
+
+All nine compactions worked and took 1.7 seconds in total. The three lost rules are the `ops-219 / closed` rule described in the notes. The price is higher than in all six Haiku runs above, because Claude made more requests. With one run we cannot tell whether that is chance.
+
 ## Longer session, Sonnet only
 
 59 tickets, 16 rule changes, one run per group, otherwise the same setup. "Better" was again defined before the runs. Result: no difference.
@@ -48,11 +58,12 @@ In "Haiku, built-in 1" one request hung for 3 minutes, which has nothing to do w
 ## Notes
 
 - One rule change ("the closing line should look like `ops-219 / closed`") can be read as applying to one ticket only. All three built-in Haiku runs and one plugin run read it that way. Without the 3 places it affects, the Haiku scores are 42, 41, 40 with the plugin and 30, 27, 31 without, out of 42.
-- The 30-ticket runs used version 0.1.0 and the 59-ticket runs 0.1.1, when the plugin was still called window-notes. Version 0.1.1 changes the display, a size limit for very large windows, and reminders after a restart. Replaying the same session records gave the model the same text, character for character. Version 0.2.0 carries over more and adds one line of advice to that text; it has not been measured again.
+- The 30-ticket runs used version 0.1.0 and the 59-ticket runs 0.1.1, when the plugin was still called window-notes. Version 0.1.1 changes the display, a size limit for very large windows, and reminders after a restart. Replaying the same session records gave the model the same text, character for character. Version 0.2.0 carries over more and adds one line of advice to that text; it was run once, see above.
 
 ## Files
 
 - `messages.zh.json`: the 31 user messages of the 30-ticket session, in Chinese as they were sent. All people, companies and data are made up.
-- `results.json`: every 30-ticket run, with each compaction and the check of each ticket.
+- `results.json`: every 30-ticket run with 0.1.0 or built-in compaction, with each compaction and the check of each ticket.
+- `result-0.2.0.json`: the same for the one run with 0.2.0.
 
 The program that runs the sessions is tied to our test machine and is not included yet, so you cannot repeat the test from this folder alone.

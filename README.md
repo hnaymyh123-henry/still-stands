@@ -46,7 +46,7 @@ Haiku's summary said:
 
 The user never said "only". From the next ticket on, Claude went back to the old format.
 
-The 30-ticket runs used version 0.1.0, the 59-ticket runs 0.1.1. Version 0.2.0 carries over more, as listed below, and adds one line of advice to the text Claude reads. It has not been measured again.
+The 30-ticket runs used version 0.1.0, the 59-ticket runs 0.1.1. Version 0.2.0 carries over more, as listed below, and adds one line of advice to the text Claude reads. We ran it once on the 30 tickets with Haiku 5.5: 42 of 45 changed rules, 28 of 30 tickets, nine compactions without an error, $0.27. That is in line with the three 0.1.0 runs, except for the cost, which was higher because Claude made more requests. The run is not part of the averages above. Do not expect the plugin to save money: overall the cost is about the same.
 
 What these numbers do not show:
 
