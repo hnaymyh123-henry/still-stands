@@ -6,6 +6,10 @@ In a long session you change your mind: "from now on, do it this way". When the 
 
 still-stands does not summarize. It starts a fresh window that contains your messages word for word, a table of your current rules, Claude's notes and the last few steps. No model is called, so a compaction usually takes under a second.
 
+https://github.com/user-attachments/assets/c3d96b7a-2148-42fe-9113-dffc894e1c9a
+
+The idea in 56 seconds. [中文版视频](https://github.com/user-attachments/assets/18045492-6b5c-4202-bd5a-02552b235d57)
+
 ## Install
 
 ```bash
