@@ -1,0 +1,11 @@
+{
+  "name": "still-stands",
+  "version": "0.2.0",
+  "description": "When the context window is full, start a fresh one with your messages word for word, a rules table, Claude's own notes, a request log and the last steps, instead of a summary. Everything older stays searchable.",
+  "author": { "name": "hnaymyh123-henry", "url": "https://github.com/hnaymyh123-henry" },
+  "homepage": "https://github.com/hnaymyh123-henry/still-stands",
+  "repository": "https://github.com/hnaymyh123-henry/still-stands",
+  "license": "MIT",
+  "keywords": ["compaction", "context", "memory", "notes"],
+  "types": "./types/index.d.ts"
+}

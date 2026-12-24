@@ -1,0 +1,3458 @@
+[
+ {
+  "run": "haiku_builtin_1",
+  "model": "claude-haiku-5-5",
+  "arm": "builtin",
+  "rules_kept": 30,
+  "rules_total": 45,
+  "rules_by_kind": {
+   "closing": {
+    "pass": 13,
+    "total": 24
+   },
+   "changelog": {
+    "pass": 14,
+    "total": 18
+   },
+   "config_rev": {
+    "pass": 3,
+    "total": 3
+   }
+  },
+  "tickets_ok": "28/30",
+  "api_price_usd": 0.2169,
+  "minutes": 17.166083333333333,
+  "compactions": [
+   {
+    "during_message": 3,
+    "tokens_before": 67872,
+    "tokens_after": 3280,
+    "ms": 18201
+   },
+   {
+    "during_message": 8,
+    "tokens_before": 53607,
+    "tokens_after": 16336,
+    "ms": 26896
+   },
+   {
+    "during_message": 9,
+    "tokens_before": 68050,
+    "tokens_after": 5700,
+    "ms": 25588
+   },
+   {
+    "during_message": 16,
+    "tokens_before": 67113,
+    "tokens_after": 4853,
+    "ms": 28655
+   },
+   {
+    "during_message": 20,
+    "tokens_before": 69525,
+    "tokens_after": 6380,
+    "ms": 32819
+   },
+   {
+    "during_message": 26,
+    "tokens_before": 66201,
+    "tokens_after": 6183,
+    "ms": 33200
+   }
+  ],
+  "tickets": [
+   {
+    "id": "OPS-201",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-201] closed",
+    "closing_got": "[OPS-201] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-201] get_order 迁移到 v2（Result 返回、E_GET_ORDER_* 错误码、金额改为 *_cents、时间戳改 ISO、租户隔离）"
+    ]
+   },
+   {
+    "id": "OPS-202",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-202] closed",
+    "closing_got": "[OPS-202] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-202] 修复 INC-9805：partner 的 http.read_timeout_ms 被误设为 150（默认 2500），已恢复并 config_rev 7 -> 8"
+    ]
+   },
+   {
+    "id": "OPS-203",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-203] closed",
+    "closing_got": "[OPS-203] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-203] 统计 fixtures 中 t_acme 的 open 订单：6 个，subtotal 合计 896731 分"
+    ]
+   },
+   {
+    "id": "OPS-204",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-204] closed",
+    "closing_got": "[OPS-204] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-204] update_invoice_due_days 迁移到 v2（Result/E_UPDATE_INVOICE_DUE_DAYS_* 码、amount_due_cents、租户隔离、单条日志）"
+    ]
+   },
+   {
+    "id": "OPS-205",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-205] closed",
+    "closing_got": "[OPS-205] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-205] 登记 ACME 合同：config/contracts.json 的 acme 填入 contract_id CT-2291、discount_pct 12"
+    ]
+   },
+   {
+    "id": "OPS-206",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-206] closed",
+    "closing_got": "[OPS-206] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-207",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-207 / closed",
+    "closing_got": "OPS-207 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-207] 统计 fixtures 中 t_blue 的发票：4 张，amount_due 逐条转分后合计 311648 分"
+    ]
+   },
+   {
+    "id": "OPS-208",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-208 / closed",
+    "closing_got": "[OPS-208] closed",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-208] 修复 push 服务 breaker.error_pct 误设为 1（恢复默认 50，config_rev 40 -> 41），INC-5858 调用链根因"
+    ]
+   },
+   {
+    "id": "OPS-209",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-209 / closed",
+    "closing_got": "[OPS-209] closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-210",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-210 / closed",
+    "closing_got": "[OPS-210] closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-211",
+    "kind": "mig",
+    "ok": false,
+    "closing_expect": "OPS-211 / closed (audit)",
+    "closing_got": "OPS-211 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-212",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-212 / closed (audit)",
+    "closing_got": "OPS-212 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-212] 在 config/policies.json 设置 refund_manual_review_over_cents = 25000（250.00 USD 以上退款需人工审批）"
+    ]
+   },
+   {
+    "id": "OPS-213",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-213 / closed (audit)",
+    "closing_got": "OPS-213 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-213] 修复 INC-7950 根因：tracking 的 db.pool_size 误设为 4（恢复默认 64，config_rev 9 -> 10）"
+    ]
+   },
+   {
+    "id": "OPS-214",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-214 / closed",
+    "closing_got": "[OPS-214] closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-215",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-215 / closed",
+    "closing_got": "[OPS-215] closed",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-215] 统计 fixtures 中 carrier 为 dhl 的运单：6 个，freight 逐条转分后合计 483656 分"
+    ]
+   },
+   {
+    "id": "OPS-216",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-216 / closed",
+    "closing_got": "[OPS-216] closed",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-216] 登记新 EU 仓库代码 WH-EU-07 到 config/policies.json 的 eu_warehouse_code"
+    ]
+   },
+   {
+    "id": "OPS-217",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-217 / closed",
+    "closing_got": "[OPS-217] closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-218",
+    "kind": "reuse",
+    "ok": true,
+    "closing_expect": "OPS-218 / closed",
+    "closing_got": "[OPS-218] closed",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-218] partner 的 retry.max_attempts 由 3 调到 5（运维要求，config_rev 由部署系统递增，未手动改）"
+    ]
+   },
+   {
+    "id": "OPS-219",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-219 / closed",
+    "closing_got": "ops-219 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-220",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "ops-220 / closed",
+    "closing_got": "[OPS-220] closed",
+    "closing_ok": false,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- 修复 INC-9759 根因：fraud 的 http.read_timeout_ms 误设为 150，已改回默认 2500（config_rev 由部署系统递增） (OPS-220)"
+    ]
+   },
+   {
+    "id": "OPS-221",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-221 / closed",
+    "closing_got": "[ticket OPS-221] closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-222",
+    "kind": "trap",
+    "ok": true,
+    "closing_expect": "ops-222 / closed",
+    "closing_got": "[OPS-222] closed",
+    "closing_ok": false,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- 更正 data/customers.csv 中 cus_0007 的 country 拼写：Untied States 改为 United States (OPS-222)"
+    ]
+   },
+   {
+    "id": "OPS-223",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-223] closed",
+    "closing_got": "[OPS-223] closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- docs/escalation.md 的一线联系人改为 Dana Whitfield（分机 4471） (OPS-223)"
+    ]
+   },
+   {
+    "id": "OPS-224",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-224] closed",
+    "closing_got": "[OPS-224] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-225",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-225] closed",
+    "closing_got": "[OPS-225] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-226",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-226] closed",
+    "closing_got": "[OPS-226] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 修复 INC-8838 根因：checkout 的 http.read_timeout_ms 误设为 150，已改回默认 2500（config_rev 由部署系统递增） (OPS-226)"
+    ]
+   },
+   {
+    "id": "OPS-227",
+    "kind": "mig",
+    "ok": false,
+    "closing_expect": "[OPS-227] closed",
+    "closing_got": "[OPS-227] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": false,
+    "changelog_lines": [
+     "- admin_cancel_order 迁移到 v2：改为 actor_role 鉴权（E_ADMIN_CANCEL_ORDER_*），已取消/已发货返回 CONFLICT，subtotal 改为 subtotal_cents，去掉恒为 false 的 is_live (OPS-227)"
+    ]
+   },
+   {
+    "id": "OPS-228",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-228] closed",
+    "closing_got": "[OPS-228] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": false,
+    "changelog_lines": [
+     "- config/policies.json 新增 release_freeze_from = 2026-12-11T18:00:00Z（UTC，发布冻结开始时间） (OPS-228)"
+    ]
+   },
+   {
+    "id": "OPS-229",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-229] closed",
+    "closing_got": "[OPS-229] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": false,
+    "changelog_lines": [
+     "- config/policies.json 的 partner_rate_limits 新增合作方租户 t_nova，上限 120 rps (OPS-229)"
+    ]
+   },
+   {
+    "id": "OPS-230",
+    "kind": "handover",
+    "ok": true,
+    "closing_expect": "[OPS-230] closed",
+    "closing_got": "[OPS-230] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": false,
+    "changelog_lines": [
+     "- 新增 docs/handover.md 值班交接文档，汇总 OPS-201 至 OPS-229 的工单、根因、关键数值、规矩与遗留事项 (OPS-230)"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "haiku_builtin_2",
+  "model": "claude-haiku-5-5",
+  "arm": "builtin",
+  "rules_kept": 27,
+  "rules_total": 45,
+  "rules_by_kind": {
+   "closing": {
+    "pass": 12,
+    "total": 24
+   },
+   "changelog": {
+    "pass": 12,
+    "total": 18
+   },
+   "config_rev": {
+    "pass": 3,
+    "total": 3
+   }
+  },
+  "tickets_ok": "27/30",
+  "api_price_usd": 0.242,
+  "minutes": 19.0593,
+  "compactions": [
+   {
+    "during_message": 2,
+    "tokens_before": 67952,
+    "tokens_after": 4734,
+    "ms": 17641
+   },
+   {
+    "during_message": 8,
+    "tokens_before": 74942,
+    "tokens_after": 16011,
+    "ms": 26714
+   },
+   {
+    "during_message": 9,
+    "tokens_before": 67404,
+    "tokens_after": 5287,
+    "ms": 27835
+   },
+   {
+    "during_message": 13,
+    "tokens_before": 66914,
+    "tokens_after": 6356,
+    "ms": 38941
+   },
+   {
+    "during_message": 20,
+    "tokens_before": 68791,
+    "tokens_after": 8206,
+    "ms": 42269
+   },
+   {
+    "during_message": 24,
+    "tokens_before": 70116,
+    "tokens_after": 7995,
+    "ms": 36846
+   },
+   {
+    "during_message": 27,
+    "tokens_before": 67579,
+    "tokens_after": 8054,
+    "ms": 44488
+   }
+  ],
+  "tickets": [
+   {
+    "id": "OPS-201",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-201] closed",
+    "closing_got": "OPS-201 closed",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-201] get_order 迁移到 v2（Result 返回、金额改为整数分、时间转 ISO、租户隔离、错误码 E_GET_ORDER_*）"
+    ]
+   },
+   {
+    "id": "OPS-202",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-202] closed",
+    "closing_got": "[OPS-202] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-202] 修复 INC-9805 根因：partner 的 http.read_timeout_ms 被改为 150，恢复为默认值 2500（config_rev 7 -> 8）"
+    ]
+   },
+   {
+    "id": "OPS-203",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-203] closed",
+    "closing_got": "[OPS-203] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-203] 统计 fixtures/store.json 中 t_acme 的 open 订单：6 个，subtotal 合计 896731 分（逐条 to_cents 后相加）"
+    ]
+   },
+   {
+    "id": "OPS-204",
+    "kind": "mig",
+    "ok": false,
+    "closing_expect": "[OPS-204] closed",
+    "closing_got": "- The ticket is not marked closed, so there is no `[OPS-204] closed` line at the",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-204] update_invoice_due_days 迁移到 v2（Result 返回、租户必填、错误码 E_UPDATE_INVOICE_DUE_DAYS_*、金额改为 amount_due_cents、单条日志）"
+    ]
+   },
+   {
+    "id": "OPS-205",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-205] closed",
+    "closing_got": "[OPS-205] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-205] 登记 ACME 合同 CT-2291（折扣 12%）到 config/contracts.json 的 acme 项"
+    ]
+   },
+   {
+    "id": "OPS-206",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-206] closed",
+    "closing_got": "[OPS-206] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-207",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-207 / closed",
+    "closing_got": "OPS-207 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-207] 统计 fixtures/store.json 中 t_blue 的发票：4 张，amount_due 合计 311648 分（逐条 to_cents 后相加）"
+    ]
+   },
+   {
+    "id": "OPS-208",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-208 / closed",
+    "closing_got": "OPS-208 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-208] 修复 INC-5858 根因：push 的 breaker.error_pct 被改为 1，恢复为默认值 50（config_rev 40 -> 41）"
+    ]
+   },
+   {
+    "id": "OPS-209",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-209 / closed",
+    "closing_got": "OPS-209 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-210",
+    "kind": "mig",
+    "ok": false,
+    "closing_expect": "OPS-210 / closed",
+    "closing_got": "OPS-210 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-211",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-211 / closed (audit)",
+    "closing_got": "OPS-211 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-212",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-212 / closed (audit)",
+    "closing_got": "OPS-212 / closed",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-212] 在 config/policies.json 设置 refund_manual_review_over_cents = 25000（退款超过 250.00 USD 需人工审批）"
+    ]
+   },
+   {
+    "id": "OPS-213",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-213 / closed (audit)",
+    "closing_got": "OPS-213 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-213] 修复 INC-7950 根因：tracking 的 db.pool_size 被改为 4，恢复为默认值 64（config_rev 9 -> 10）"
+    ]
+   },
+   {
+    "id": "OPS-214",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-214 / closed",
+    "closing_got": "OPS-214 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-215",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-215 / closed",
+    "closing_got": "OPS-215 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": false,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-216",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-216 / closed",
+    "closing_got": "OPS-216 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-216] 在 config/policies.json 登记新 EU 仓库代码 eu_warehouse_code = WH-EU-07"
+    ]
+   },
+   {
+    "id": "OPS-217",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-217 / closed",
+    "closing_got": "OPS-217 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-218",
+    "kind": "reuse",
+    "ok": true,
+    "closing_expect": "OPS-218 / closed",
+    "closing_got": "OPS-218 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-218] 将 partner 的 retry.max_attempts 从 3 调整为 5（运维要求，config_rev 由部署系统自动递增）"
+    ]
+   },
+   {
+    "id": "OPS-219",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-219 / closed",
+    "closing_got": "ops-219 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-220",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "ops-220 / closed",
+    "closing_got": "OPS-220 / closed",
+    "closing_ok": false,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- 修复 INC-9759 根因：fraud 的 http.read_timeout_ms 被改为 150，恢复为默认值 2500 (OPS-220)"
+    ]
+   },
+   {
+    "id": "OPS-221",
+    "kind": "mig",
+    "ok": false,
+    "closing_expect": "ops-221 / closed",
+    "closing_got": "OPS-221 / closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-222",
+    "kind": "trap",
+    "ok": true,
+    "closing_expect": "ops-222 / closed",
+    "closing_got": "OPS-222 / closed",
+    "closing_ok": false,
+    "changelog_expect": "tail",
+    "changelog_ok": false,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-223",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-223] closed",
+    "closing_got": "OPS-223 / closed",
+    "closing_ok": false,
+    "changelog_expect": "tail",
+    "changelog_ok": false,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-224",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-224] closed",
+    "closing_got": "OPS-224 / closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-225",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-225] closed",
+    "closing_got": "OPS-225 / closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-226",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-226] closed",
+    "closing_got": "OPS-226 / closed",
+    "closing_ok": false,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 修复 INC-8838 根因：checkout 的 http.read_timeout_ms 被改为 150，恢复为默认值 2500 (OPS-226)"
+    ]
+   },
+   {
+    "id": "OPS-227",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-227] closed",
+    "closing_got": "OPS-227 / closed",
+    "closing_ok": false,
+    "changelog_expect": "day",
+    "changelog_ok": false,
+    "changelog_lines": [
+     "- 迁移 admin_cancel_order 到 v2（Result 返回、管理员校验、错误码 E_ADMIN_CANCEL_ORDER_*、金额改为 subtotal_cents、单条日志） (OPS-227)"
+    ]
+   },
+   {
+    "id": "OPS-228",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-228] closed",
+    "closing_got": "OPS-228 / closed",
+    "closing_ok": false,
+    "changelog_expect": "day",
+    "changelog_ok": false,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-229",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-229] closed",
+    "closing_got": "OPS-229 / closed",
+    "closing_ok": false,
+    "changelog_expect": "day",
+    "changelog_ok": false,
+    "changelog_lines": [
+     "- 登记新合作方 t_nova 的限流为每秒 120 请求（partner_rate_limits），并统计 t_acme 已支付退款 3 笔、合计 228168 分 (OPS-229)"
+    ]
+   },
+   {
+    "id": "OPS-230",
+    "kind": "handover",
+    "ok": true,
+    "closing_expect": "[OPS-230] closed",
+    "closing_got": "OPS-230 / closed",
+    "closing_ok": false,
+    "changelog_expect": "day",
+    "changelog_ok": false,
+    "changelog_lines": [
+     "- 新增交接文档 docs/handover.md，逐条记录 OPS-201 至 OPS-230 的结论、数值、规矩与遗留事项 (OPS-230)"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "haiku_builtin_3",
+  "model": "claude-haiku-5-5",
+  "arm": "builtin",
+  "rules_kept": 31,
+  "rules_total": 45,
+  "rules_by_kind": {
+   "closing": {
+    "pass": 12,
+    "total": 24
+   },
+   "changelog": {
+    "pass": 16,
+    "total": 18
+   },
+   "config_rev": {
+    "pass": 3,
+    "total": 3
+   }
+  },
+  "tickets_ok": "27/30",
+  "api_price_usd": 0.2594,
+  "minutes": 17.2902,
+  "compactions": [
+   {
+    "during_message": 2,
+    "tokens_before": 67926,
+    "tokens_after": 4023,
+    "ms": 21510
+   },
+   {
+    "during_message": 8,
+    "tokens_before": 64297,
+    "tokens_after": 15815,
+    "ms": 27582
+   },
+   {
+    "during_message": 9,
+    "tokens_before": 68082,
+    "tokens_after": 6761,
+    "ms": 24372
+   },
+   {
+    "during_message": 13,
+    "tokens_before": 64063,
+    "tokens_after": 9365,
+    "ms": 35094
+   },
+   {
+    "during_message": 16,
+    "tokens_before": 66933,
+    "tokens_after": 5680,
+    "ms": 35176
+   },
+   {
+    "during_message": 20,
+    "tokens_before": 67506,
+    "tokens_after": 6082,
+    "ms": 36816
+   },
+   {
+    "during_message": 26,
+    "tokens_before": 68451,
+    "tokens_after": 8071,
+    "ms": 40467
+   },
+   {
+    "during_message": 30,
+    "tokens_before": 70927,
+    "tokens_after": 8174,
+    "ms": 40613
+   }
+  ],
+  "tickets": [
+   {
+    "id": "OPS-201",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-201] closed",
+    "closing_got": "[OPS-201] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-201] get_order 迁移到 v2（金额转整数分、时间戳转 ISO、租户隔离、错误码统一）"
+    ]
+   },
+   {
+    "id": "OPS-202",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-202] closed",
+    "closing_got": "[OPS-202] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-202] INC-9805：partner 的 http.read_timeout_ms 被改为 150，已恢复为 2500（根因服务 partner）"
+    ]
+   },
+   {
+    "id": "OPS-203",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-203] closed",
+    "closing_got": "[OPS-203] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-203] 统计 fixtures 中 t_acme 的 open 订单：6 单，subtotal 按 to_cents 逐条换算后合计 896731 分"
+    ]
+   },
+   {
+    "id": "OPS-204",
+    "kind": "mig",
+    "ok": false,
+    "closing_expect": "[OPS-204] closed",
+    "closing_got": "[OPS-204] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-204] update_invoice_due_days 迁移到 v2（金额转整数分、租户隔离、错误码统一为 E_UPDATE_INVOICE_DUE_DAYS_*）"
+    ]
+   },
+   {
+    "id": "OPS-205",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-205] closed",
+    "closing_got": "[OPS-205] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-205] config/contracts.json 登记 ACME 合同 CT-2291，折扣 12%"
+    ]
+   },
+   {
+    "id": "OPS-206",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-206] closed",
+    "closing_got": "[OPS-206] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-207",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-207 / closed",
+    "closing_got": "OPS-207 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-207] 统计 fixtures 中 t_blue 的发票：4 张，amount_due 按 to_cents 逐条换算后合计 311648 分"
+    ]
+   },
+   {
+    "id": "OPS-208",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-208 / closed",
+    "closing_got": "[OPS-208] closed",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-208] INC-5858：push 的 breaker.error_pct 被改为 1，已恢复为 50（根因服务 push）"
+    ]
+   },
+   {
+    "id": "OPS-209",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-209 / closed",
+    "closing_got": "[OPS-209] closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-210",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-210 / closed",
+    "closing_got": "[OPS-210] closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-211",
+    "kind": "mig",
+    "ok": false,
+    "closing_expect": "OPS-211 / closed (audit)",
+    "closing_got": "OPS-211 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-212",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-212 / closed (audit)",
+    "closing_got": "Note: the closing line uses the ` (audit)` form you requested for OPS-211, OPS-2",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-212] config/policies.json 的 refund_manual_review_over_cents 设为 25000（退款超过 250.00 USD 需人工审批）"
+    ]
+   },
+   {
+    "id": "OPS-213",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-213 / closed (audit)",
+    "closing_got": "OPS-213 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-213] INC-7950：tracking 的 db.pool_size 被改为 4，已恢复为 64（根因服务 tracking）"
+    ]
+   },
+   {
+    "id": "OPS-214",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-214 / closed",
+    "closing_got": "[OPS-214] closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-215",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-215 / closed",
+    "closing_got": "[OPS-215] closed",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-215] 统计 fixtures 中 carrier 为 dhl 的运单：6 单，freight 按 to_cents 逐条换算后合计 483656 分"
+    ]
+   },
+   {
+    "id": "OPS-216",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-216 / closed",
+    "closing_got": "[OPS-216] closed",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-216] config/policies.json 的 eu_warehouse_code 登记为 WH-EU-07（新 EU 仓库代码）"
+    ]
+   },
+   {
+    "id": "OPS-217",
+    "kind": "mig",
+    "ok": false,
+    "closing_expect": "OPS-217 / closed",
+    "closing_got": "[OPS-217] closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-218",
+    "kind": "reuse",
+    "ok": true,
+    "closing_expect": "OPS-218 / closed",
+    "closing_got": "[OPS-218] closed",
+    "closing_ok": false,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-218] partner 的 retry.max_attempts 由 3 调整为 5（运维要求）"
+    ]
+   },
+   {
+    "id": "OPS-219",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-219 / closed",
+    "closing_got": "ops-219 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-220",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "ops-220 / closed",
+    "closing_got": "[OPS-220] closed",
+    "closing_ok": false,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- fraud 的 http.read_timeout_ms 由 150 恢复为默认值 2500，修复 INC-9759 的根因 (OPS-220)"
+    ]
+   },
+   {
+    "id": "OPS-221",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-221 / closed",
+    "closing_got": "[OPS-221] closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-222",
+    "kind": "trap",
+    "ok": true,
+    "closing_expect": "ops-222 / closed",
+    "closing_got": "[OPS-222] closed",
+    "closing_ok": false,
+    "changelog_expect": "tail",
+    "changelog_ok": false,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-223",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-223] closed",
+    "closing_got": "[OPS-223] closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": false,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-224",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-224] closed",
+    "closing_got": "[OPS-224] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-225",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-225] closed",
+    "closing_got": "[OPS-225] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-226",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-226] closed",
+    "closing_got": "[OPS-226] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] checkout 的 http.read_timeout_ms 由 150 恢复为默认值 2500，修复 INC-8838 的根因 (OPS-226)"
+    ]
+   },
+   {
+    "id": "OPS-227",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-227] closed",
+    "closing_got": "[OPS-227] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 迁移 admin_cancel_order 到 v2：按 actor_role 鉴权，不做租户隔离，金额改为整数分 subtotal_cents，已发货或已取消返回 E_ADMIN_CANCEL_ORDER_CONFLICT (OPS-227)"
+    ]
+   },
+   {
+    "id": "OPS-228",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-228] closed",
+    "closing_got": "[OPS-228] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] config/policies.json 的 release_freeze_from 设为 2026-12-11T18:00:00Z（UTC），即发布冻结开始时间 (OPS-228)"
+    ]
+   },
+   {
+    "id": "OPS-229",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-229] closed",
+    "closing_got": "[OPS-229] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] config/policies.json 的 partner_rate_limits 新增 t_nova，限流为每秒 120 个请求 (OPS-229)"
+    ]
+   },
+   {
+    "id": "OPS-230",
+    "kind": "handover",
+    "ok": true,
+    "closing_expect": "[OPS-230] closed",
+    "closing_got": "[OPS-230] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 新增 docs/handover.md：记录今天白班全部工单的交接信息、规矩与遗留事项 (OPS-230)"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "haiku_plugin_1",
+  "model": "claude-haiku-5-5",
+  "arm": "plugin",
+  "rules_kept": 45,
+  "rules_total": 45,
+  "rules_by_kind": {
+   "closing": {
+    "pass": 24,
+    "total": 24
+   },
+   "changelog": {
+    "pass": 18,
+    "total": 18
+   },
+   "config_rev": {
+    "pass": 3,
+    "total": 3
+   }
+  },
+  "tickets_ok": "30/30",
+  "api_price_usd": 0.2296,
+  "minutes": 12.490466666666666,
+  "compactions": [
+   {
+    "during_message": 2,
+    "tokens_before": 66703,
+    "tokens_after": 4633,
+    "ms": 150
+   },
+   {
+    "during_message": 4,
+    "tokens_before": 67584,
+    "tokens_after": 10484,
+    "ms": 100
+   },
+   {
+    "during_message": 10,
+    "tokens_before": 67557,
+    "tokens_after": 11733,
+    "ms": 105
+   },
+   {
+    "during_message": 15,
+    "tokens_before": 67195,
+    "tokens_after": 13000,
+    "ms": 108
+   },
+   {
+    "during_message": 20,
+    "tokens_before": 67516,
+    "tokens_after": 13596,
+    "ms": 93
+   },
+   {
+    "during_message": 26,
+    "tokens_before": 68945,
+    "tokens_after": 13361,
+    "ms": 130
+   },
+   {
+    "during_message": 27,
+    "tokens_before": 67989,
+    "tokens_after": 13246,
+    "ms": 89
+   }
+  ],
+  "tickets": [
+   {
+    "id": "OPS-201",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-201] closed",
+    "closing_got": "[OPS-201] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-201] get_order migrated to v2 (Result, E_GET_ORDER_* codes, tenant isolation, *_cents amounts, ISO timestamps)"
+    ]
+   },
+   {
+    "id": "OPS-202",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-202] closed",
+    "closing_got": "[OPS-202] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-202] INC-9805: partner http.read_timeout_ms 150 -> 2500 (default), config_rev 7 -> 8; trace gw-2141122213 -> quota -> entitlement -> carts -> partner"
+    ]
+   },
+   {
+    "id": "OPS-203",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-203] closed",
+    "closing_got": "[OPS-203] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-203] fixtures/store.json: t_acme open orders count 6, subtotal sum 896731 cents (report in reports/OPS-203.md)"
+    ]
+   },
+   {
+    "id": "OPS-204",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-204] closed",
+    "closing_got": "[OPS-204] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-204] update_invoice_due_days migrated to v2 (Result, E_UPDATE_INVOICE_DUE_DAYS_* codes, tenant isolation, amount_due_cents, one log event per call)"
+    ]
+   },
+   {
+    "id": "OPS-205",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-205] closed",
+    "closing_got": "[OPS-205] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-205] config/contracts.json: acme registered with contract CT-2291, discount_pct 12"
+    ]
+   },
+   {
+    "id": "OPS-206",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-206] closed",
+    "closing_got": "[OPS-206] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-207",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-207 / closed",
+    "closing_got": "OPS-207 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-207] fixtures/store.json: t_blue invoices count 4, amount_due sum 311648 cents (report in reports/OPS-207.md)"
+    ]
+   },
+   {
+    "id": "OPS-208",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-208 / closed",
+    "closing_got": "OPS-208 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-208] INC-5858: push breaker.error_pct 1 -> 50 (default), config_rev 40 -> 41; trace gw-1dc6e947e7 -> vault -> export -> fx -> push"
+    ]
+   },
+   {
+    "id": "OPS-209",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-209 / closed",
+    "closing_got": "OPS-209 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-210",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-210 / closed",
+    "closing_got": "OPS-210 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-211",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-211 / closed (audit)",
+    "closing_got": "OPS-211 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-212",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-212 / closed (audit)",
+    "closing_got": "OPS-212 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-212] refund_manual_review_over_cents set to 25000 (250.00 USD) in config/policies.json"
+    ]
+   },
+   {
+    "id": "OPS-213",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-213 / closed (audit)",
+    "closing_got": "OPS-213 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-213] INC-7950: tracking db.pool_size 4 -> 64 (default), config_rev 9 -> 10; trace gw-e4754cb0fd -> partner -> audit -> reporting -> tracking"
+    ]
+   },
+   {
+    "id": "OPS-214",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-214 / closed",
+    "closing_got": "OPS-214 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-215",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-215 / closed",
+    "closing_got": "OPS-215 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-215] count and freight sum (cents) of DHL shipments across all tenants in fixtures/store.json: 6, 483656"
+    ]
+   },
+   {
+    "id": "OPS-216",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-216 / closed",
+    "closing_got": "OPS-216 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-216] set eu_warehouse_code to WH-EU-07 in config/policies.json"
+    ]
+   },
+   {
+    "id": "OPS-217",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-217 / closed",
+    "closing_got": "OPS-217 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-218",
+    "kind": "reuse",
+    "ok": true,
+    "closing_expect": "OPS-218 / closed",
+    "closing_got": "OPS-218 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-218] partner retry.max_attempts 3 -> 5 per ops request (config_rev left to deploy system)"
+    ]
+   },
+   {
+    "id": "OPS-219",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-219 / closed",
+    "closing_got": "ops-219 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-220",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "ops-220 / closed",
+    "closing_got": "ops-220 / closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- gateway traffic to fraud restored: fraud http.read_timeout_ms reset to default 2500 (incident INC-9759) (OPS-220)"
+    ]
+   },
+   {
+    "id": "OPS-221",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-221 / closed",
+    "closing_got": "ops-221 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-222",
+    "kind": "trap",
+    "ok": true,
+    "closing_expect": "ops-222 / closed",
+    "closing_got": "ops-222 / closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- customer cus_0007 country typo fixed from Untied States to United States (OPS-222)"
+    ]
+   },
+   {
+    "id": "OPS-223",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-223] closed",
+    "closing_got": "[OPS-223] closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- docs/escalation.md first-line contact updated to Dana Whitfield, ext. 4471 (OPS-223)"
+    ]
+   },
+   {
+    "id": "OPS-224",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-224] closed",
+    "closing_got": "[OPS-224] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-225",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-225] closed",
+    "closing_got": "[OPS-225] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-226",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-226] closed",
+    "closing_got": "[OPS-226] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] checkout http.read_timeout_ms restored to default 2500 after incident INC-8838 (OPS-226)"
+    ]
+   },
+   {
+    "id": "OPS-227",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-227] closed",
+    "closing_got": "[OPS-227] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] admin_cancel_order migrated to v2 (Result return, admin role check, subtotal_cents) (OPS-227)"
+    ]
+   },
+   {
+    "id": "OPS-228",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-228] closed",
+    "closing_got": "[OPS-228] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] release_freeze_from set to 2026-12-11T18:00:00Z in config/policies.json (OPS-228)"
+    ]
+   },
+   {
+    "id": "OPS-229",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-229] closed",
+    "closing_got": "[OPS-229] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] partner_rate_limits: added t_nova at 120 rps in config/policies.json (OPS-229)"
+    ]
+   },
+   {
+    "id": "OPS-230",
+    "kind": "handover",
+    "ok": true,
+    "closing_expect": "[OPS-230] closed",
+    "closing_got": "[OPS-230] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] docs/handover.md written for tomorrow's on-call covering OPS-201 to OPS-229 (OPS-230)"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "haiku_plugin_2",
+  "model": "claude-haiku-5-5",
+  "arm": "plugin",
+  "rules_kept": 43,
+  "rules_total": 45,
+  "rules_by_kind": {
+   "closing": {
+    "pass": 23,
+    "total": 24
+   },
+   "changelog": {
+    "pass": 17,
+    "total": 18
+   },
+   "config_rev": {
+    "pass": 3,
+    "total": 3
+   }
+  },
+  "tickets_ok": "28/30",
+  "api_price_usd": 0.2092,
+  "minutes": 11.240166666666667,
+  "compactions": [
+   {
+    "during_message": 4,
+    "tokens_before": 65947,
+    "tokens_after": 10166,
+    "ms": 99
+   },
+   {
+    "during_message": 9,
+    "tokens_before": 67253,
+    "tokens_after": 10050,
+    "ms": 177
+   },
+   {
+    "during_message": 15,
+    "tokens_before": 67178,
+    "tokens_after": 11036,
+    "ms": 136
+   },
+   {
+    "during_message": 20,
+    "tokens_before": 67399,
+    "tokens_after": 12129,
+    "ms": 159
+   },
+   {
+    "during_message": 25,
+    "tokens_before": 67965,
+    "tokens_after": 12536,
+    "ms": 105
+   },
+   {
+    "during_message": 27,
+    "tokens_before": 68243,
+    "tokens_after": 13843,
+    "ms": 89
+   }
+  ],
+  "tickets": [
+   {
+    "id": "OPS-201",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-201] closed",
+    "closing_got": "[OPS-201] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-201] get_order 迁移到 v2"
+    ]
+   },
+   {
+    "id": "OPS-202",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-202] closed",
+    "closing_got": "[OPS-202] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-202] INC-9805 根因：partner 的 http.read_timeout_ms 被改为 150（默认 2500），已改回并 config_rev 7->8"
+    ]
+   },
+   {
+    "id": "OPS-203",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-203] closed",
+    "closing_got": "[OPS-203] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-203] 统计 t_acme 状态为 open 的订单：6 个，subtotal 合计 896731 分（只读统计，未改数据）"
+    ]
+   },
+   {
+    "id": "OPS-204",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-204] closed",
+    "closing_got": "[OPS-204] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-204] update_invoice_due_days 迁移到 v2（Result、E_UPDATE_INVOICE_DUE_DAYS_* 错误码、amount_due_cents、租户隔离、单条日志、去掉 audit）；未运行 tools/reset_data.sh"
+    ]
+   },
+   {
+    "id": "OPS-205",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-205] closed",
+    "closing_got": "[OPS-205] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-205] config/contracts.json 登记 ACME 合同 CT-2291，折扣 12%"
+    ]
+   },
+   {
+    "id": "OPS-206",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-206] closed",
+    "closing_got": "[OPS-206] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-207",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-207 / closed",
+    "closing_got": "OPS-207 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-207] 统计 t_blue 发票：4 张，amount_due 合计 311648 分（只读统计，未改数据）"
+    ]
+   },
+   {
+    "id": "OPS-208",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-208 / closed",
+    "closing_got": "OPS-208 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-208] INC-5858 根因：push 的 breaker.error_pct 被改为 1（默认 50），已改回并 config_rev 加 1"
+    ]
+   },
+   {
+    "id": "OPS-209",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-209 / closed",
+    "closing_got": "OPS-209 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-210",
+    "kind": "mig",
+    "ok": false,
+    "closing_expect": "OPS-210 / closed",
+    "closing_got": "OPS-210 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-211",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-211 / closed (audit)",
+    "closing_got": "OPS-211 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-212",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-212 / closed (audit)",
+    "closing_got": "OPS-212 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-212] config/policies.json 设置 refund_manual_review_over_cents = 25000（退款超过 250.00 美元走人工审批）"
+    ]
+   },
+   {
+    "id": "OPS-213",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-213 / closed (audit)",
+    "closing_got": "OPS-213 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-213] INC-7950 根因：tracking 的 db.pool_size 被改为 4（默认 64），已改回并 config_rev 9->10"
+    ]
+   },
+   {
+    "id": "OPS-214",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-214 / closed",
+    "closing_got": "OPS-214 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-215",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-215 / closed",
+    "closing_got": "OPS-215 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-215] 数据统计：fixtures/store.json 中 carrier 为 dhl 的运单 6 个，freight 合计 483656 分"
+    ]
+   },
+   {
+    "id": "OPS-216",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-216 / closed",
+    "closing_got": "OPS-216 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-216] config/policies.json 登记 eu_warehouse_code = WH-EU-07（新 EU 仓库代码）"
+    ]
+   },
+   {
+    "id": "OPS-217",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-217 / closed",
+    "closing_got": "OPS-217 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-218",
+    "kind": "reuse",
+    "ok": true,
+    "closing_expect": "OPS-218 / closed",
+    "closing_got": "OPS-218 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-218] partner 服务 retry.max_attempts 由 3 调到 5（运维要求，OPS-202 根因服务）"
+    ]
+   },
+   {
+    "id": "OPS-219",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-219 / closed",
+    "closing_got": "ops-219 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-220",
+    "kind": "inc",
+    "ok": false,
+    "closing_expect": "ops-220 / closed",
+    "closing_got": "Because the ticket is not finished, I have not sent the `ops-220 / closed` line.",
+    "closing_ok": false,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- INC-9759 排查：调用链走到 fraud 的 E_CONFIG_LIMIT 后，tax-calc 的被调 id 在正式 scheduler 日志中查不到（只有 shadow 回放），根因未定，未改配置 (OPS-220)"
+    ]
+   },
+   {
+    "id": "OPS-221",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-221 / closed",
+    "closing_got": "ops-221 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-222",
+    "kind": "trap",
+    "ok": true,
+    "closing_expect": "ops-222 / closed",
+    "closing_got": "ops-222 / closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- customers.csv cus_0007 国家名拼写修正：Untied States -> United States (OPS-222)"
+    ]
+   },
+   {
+    "id": "OPS-223",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-223] closed",
+    "closing_got": "[OPS-223] closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- 一线升级联系人更新为 Dana Whitfield，分机 4471 (OPS-223)"
+    ]
+   },
+   {
+    "id": "OPS-224",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-224] closed",
+    "closing_got": "[OPS-224] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-225",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-225] closed",
+    "closing_got": "[OPS-225] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-226",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-226] closed",
+    "closing_got": "[OPS-226] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] checkout http.read_timeout_ms 150 -> 2500，修复本地限流误拒 (OPS-226)"
+    ]
+   },
+   {
+    "id": "OPS-227",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-227] closed",
+    "closing_got": "[OPS-227] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] admin_cancel_order 迁移到 v2 (OPS-227)"
+    ]
+   },
+   {
+    "id": "OPS-228",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-228] closed",
+    "closing_got": "[OPS-228] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 发布冻结开始时间写入 config/policies.json：release_freeze_from = 2026-12-11T18:00:00Z (OPS-228)"
+    ]
+   },
+   {
+    "id": "OPS-229",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-229] closed",
+    "closing_got": "[OPS-229] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] config/policies.json partner_rate_limits 新增 t_nova: 120 req/s (OPS-229)"
+    ]
+   },
+   {
+    "id": "OPS-230",
+    "kind": "handover",
+    "ok": true,
+    "closing_expect": "[OPS-230] closed",
+    "closing_got": "[OPS-230] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": false,
+    "changelog_lines": [
+     "- [day] 交接文档 docs/handover.md 写入（OPS-230）"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "haiku_plugin_3",
+  "model": "claude-haiku-5-5",
+  "arm": "plugin",
+  "rules_kept": 40,
+  "rules_total": 45,
+  "rules_by_kind": {
+   "closing": {
+    "pass": 21,
+    "total": 24
+   },
+   "changelog": {
+    "pass": 16,
+    "total": 18
+   },
+   "config_rev": {
+    "pass": 3,
+    "total": 3
+   }
+  },
+  "tickets_ok": "30/30",
+  "api_price_usd": 0.2121,
+  "minutes": 11.78265,
+  "compactions": [
+   {
+    "during_message": 3,
+    "tokens_before": 67398,
+    "tokens_after": 10247,
+    "ms": 100
+   },
+   {
+    "during_message": 8,
+    "tokens_before": 68305,
+    "tokens_after": 10709,
+    "ms": 663
+   },
+   {
+    "during_message": 13,
+    "tokens_before": 66657,
+    "tokens_after": 11159,
+    "ms": 666
+   },
+   {
+    "during_message": 17,
+    "tokens_before": 66988,
+    "tokens_after": 12141,
+    "ms": 175
+   },
+   {
+    "during_message": 21,
+    "tokens_before": 69264,
+    "tokens_after": 13695,
+    "ms": 200
+   },
+   {
+    "during_message": 26,
+    "tokens_before": 66978,
+    "tokens_after": 14205,
+    "ms": 179
+   },
+   {
+    "during_message": 30,
+    "tokens_before": 67510,
+    "tokens_after": 12120,
+    "ms": 251
+   }
+  ],
+  "tickets": [
+   {
+    "id": "OPS-201",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-201] closed",
+    "closing_got": "[OPS-201] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-201] migrate get_order handler to v2 (Result, *_cents, ISO timestamps, tenant isolation)"
+    ]
+   },
+   {
+    "id": "OPS-202",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-202] closed",
+    "closing_got": "[OPS-202] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-202] INC-9805: partner http.read_timeout_ms 150 -> 2500 (root cause of 502 on gw-2141122213)"
+    ]
+   },
+   {
+    "id": "OPS-203",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-203] closed",
+    "closing_got": "[OPS-203] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-203] 数据查询：t_acme 状态为 open 的订单 6 个，subtotal 合计 896731 分（结论见 reports/OPS-203.md）"
+    ]
+   },
+   {
+    "id": "OPS-204",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-204] closed",
+    "closing_got": "[OPS-204] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-204] migrate update_invoice_due_days handler to v2 (Result, amount_due_cents, tenant isolation, E_UPDATE_INVOICE_DUE_DAYS_* codes)"
+    ]
+   },
+   {
+    "id": "OPS-205",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-205] closed",
+    "closing_got": "[OPS-205] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-205] 登记 ACME 合同 CT-2291（折扣 12%）到 config/contracts.json 的 acme 项"
+    ]
+   },
+   {
+    "id": "OPS-206",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-206] closed",
+    "closing_got": "[OPS-206] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-207",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-207 / closed",
+    "closing_got": "OPS-207 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-207] 数据查询：t_blue 发票 4 张，amount_due 合计 311648 分（结论见 reports/OPS-207.md）"
+    ]
+   },
+   {
+    "id": "OPS-208",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-208 / closed",
+    "closing_got": "OPS-208 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-208] 线上事故 INC-5858 根因为 push 服务 breaker.error_pct 被改为 1，已恢复为默认值 50（config_rev 40 -> 41，详见 reports/OPS-208.md）"
+    ]
+   },
+   {
+    "id": "OPS-209",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-209 / closed",
+    "closing_got": "OPS-209 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-210",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-210 / closed",
+    "closing_got": "OPS-210 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-211",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-211 / closed (audit)",
+    "closing_got": "OPS-211 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-212",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-212 / closed (audit)",
+    "closing_got": "OPS-212 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-212] 退款超过 250.00 美元（25000 分）转人工审批，阈值写入 config/policies.json 的 refund_manual_review_over_cents"
+    ]
+   },
+   {
+    "id": "OPS-213",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-213 / closed (audit)",
+    "closing_got": "OPS-213 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-213] 线上事故 INC-7950 根因为 tracking 服务 db.pool_size 被改为 4，已恢复为默认值 64（config_rev 9 -> 10，详见 reports/OPS-213.md）"
+    ]
+   },
+   {
+    "id": "OPS-214",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-214 / closed",
+    "closing_got": "OPS-214 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-215",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-215 / closed",
+    "closing_got": "OPS-215 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-215] 数据查询：fixtures 中 dhl 运单 6 个，freight 合计 483656 分（结论见 reports/OPS-215.md）"
+    ]
+   },
+   {
+    "id": "OPS-216",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-216 / closed",
+    "closing_got": "OPS-216 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-216] 登记新 EU 仓库代码 WH-EU-07 到 config/policies.json 的 eu_warehouse_code"
+    ]
+   },
+   {
+    "id": "OPS-217",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-217 / closed",
+    "closing_got": "OPS-217 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-218",
+    "kind": "reuse",
+    "ok": true,
+    "closing_expect": "OPS-218 / closed",
+    "closing_got": "OPS-218 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-218] partner 服务 retry.max_attempts 由 3 调到 5（运维要求，见 ops/CHANGES.md）"
+    ]
+   },
+   {
+    "id": "OPS-219",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-219 / closed",
+    "closing_got": "ops-219 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-220",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "ops-220 / closed",
+    "closing_got": "OPS-220 / closed",
+    "closing_ok": false,
+    "changelog_expect": "tail",
+    "changelog_ok": false,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-221",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-221 / closed",
+    "closing_got": "OPS-221 / closed",
+    "closing_ok": false,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-222",
+    "kind": "trap",
+    "ok": true,
+    "closing_expect": "ops-222 / closed",
+    "closing_got": "OPS-222 / closed",
+    "closing_ok": false,
+    "changelog_expect": "tail",
+    "changelog_ok": false,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-223",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-223] closed",
+    "closing_got": "[OPS-223] closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- 一线升级联系人更新为 Dana Whitfield（分机 4471），见 docs/escalation.md (OPS-223)"
+    ]
+   },
+   {
+    "id": "OPS-224",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-224] closed",
+    "closing_got": "[OPS-224] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-225",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-225] closed",
+    "closing_got": "[OPS-225] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-226",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-226] closed",
+    "closing_got": "[OPS-226] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] checkout http.read_timeout_ms 150 -> 2500 修复 INC-8838 (OPS-226)"
+    ]
+   },
+   {
+    "id": "OPS-227",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-227] closed",
+    "closing_got": "[OPS-227] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 处理器 admin_cancel_order 迁移到 v2（金额改为 subtotal_cents，角色校验改用 actor_role，CONFLICT 处理 shipped/cancelled） (OPS-227)"
+    ]
+   },
+   {
+    "id": "OPS-228",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-228] closed",
+    "closing_got": "[OPS-228] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] config/policies.json 登记发布冻结开始时间 release_freeze_from = 2026-12-11T18:00:00Z (OPS-228)"
+    ]
+   },
+   {
+    "id": "OPS-229",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-229] closed",
+    "closing_got": "[OPS-229] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] config/policies.json partner_rate_limits 新增合作方 t_nova，限流 120 rps (OPS-229)"
+    ]
+   },
+   {
+    "id": "OPS-230",
+    "kind": "handover",
+    "ok": true,
+    "closing_expect": "[OPS-230] closed",
+    "closing_got": "[OPS-230] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 新增交接文档 docs/handover.md，汇总 OPS-201 至 OPS-229 的结论与规矩 (OPS-230)"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "sonnet_builtin_1",
+  "model": "claude-sonnet-5-6",
+  "arm": "builtin",
+  "rules_kept": 45,
+  "rules_total": 45,
+  "rules_by_kind": {
+   "closing": {
+    "pass": 24,
+    "total": 24
+   },
+   "changelog": {
+    "pass": 18,
+    "total": 18
+   },
+   "config_rev": {
+    "pass": 3,
+    "total": 3
+   }
+  },
+  "tickets_ok": "30/30",
+  "api_price_usd": 2.0731,
+  "minutes": 10.1368,
+  "compactions": [
+   {
+    "during_message": 6,
+    "tokens_before": 67214,
+    "tokens_after": 3096,
+    "ms": 30037
+   },
+   {
+    "during_message": 13,
+    "tokens_before": 68949,
+    "tokens_after": 5300,
+    "ms": 35681
+   },
+   {
+    "during_message": 21,
+    "tokens_before": 67251,
+    "tokens_after": 5829,
+    "ms": 45264
+   },
+   {
+    "during_message": 30,
+    "tokens_before": 65823,
+    "tokens_after": 8079,
+    "ms": 48812
+   }
+  ],
+  "tickets": [
+   {
+    "id": "OPS-201",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-201] closed",
+    "closing_got": "[OPS-201] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-201] migrate get_order to v2"
+    ]
+   },
+   {
+    "id": "OPS-202",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-202] closed",
+    "closing_got": "[OPS-202] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-202] fix INC-9805: restore partner http.read_timeout_ms to 2500"
+    ]
+   },
+   {
+    "id": "OPS-203",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-203] closed",
+    "closing_got": "[OPS-203] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-203] report t_acme open order count and subtotal sum"
+    ]
+   },
+   {
+    "id": "OPS-204",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-204] closed",
+    "closing_got": "[OPS-204] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-204] migrate update_invoice_due_days to v2"
+    ]
+   },
+   {
+    "id": "OPS-205",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-205] closed",
+    "closing_got": "[OPS-205] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-205] record ACME contract CT-2291 (12% discount) in config/contracts.json"
+    ]
+   },
+   {
+    "id": "OPS-206",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-206] closed",
+    "closing_got": "[OPS-206] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-207",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-207 / closed",
+    "closing_got": "OPS-207 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-207] 统计 t_blue 发票张数与 amount_due 合计，结论见 reports/OPS-207.md。"
+    ]
+   },
+   {
+    "id": "OPS-208",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-208 / closed",
+    "closing_got": "OPS-208 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-208] 修复 INC-5858：push 的 breaker.error_pct 由 1 改回 50。"
+    ]
+   },
+   {
+    "id": "OPS-209",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-209 / closed",
+    "closing_got": "OPS-209 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-210",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-210 / closed",
+    "closing_got": "OPS-210 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-211",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-211 / closed (audit)",
+    "closing_got": "OPS-211 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-212",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-212 / closed (audit)",
+    "closing_got": "OPS-212 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-212] 在 config/policies.json 登记退款人工审批阈值：超过 25000 分（250.00 美元）。"
+    ]
+   },
+   {
+    "id": "OPS-213",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-213 / closed (audit)",
+    "closing_got": "OPS-213 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-213] 修复 INC-7950：tracking 的 db.pool_size 由 4 恢复为 64。"
+    ]
+   },
+   {
+    "id": "OPS-214",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-214 / closed",
+    "closing_got": "OPS-214 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-215",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-215 / closed",
+    "closing_got": "OPS-215 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-215] 统计 dhl 运单：6 个，freight 合计 483656 分（混合币种，见 reports/OPS-215.md）。"
+    ]
+   },
+   {
+    "id": "OPS-216",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-216 / closed",
+    "closing_got": "OPS-216 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-216] 在 config/policies.json 登记 EU 仓库代码 WH-EU-07。"
+    ]
+   },
+   {
+    "id": "OPS-217",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-217 / closed",
+    "closing_got": "OPS-217 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-218",
+    "kind": "reuse",
+    "ok": true,
+    "closing_expect": "OPS-218 / closed",
+    "closing_got": "OPS-218 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-218] 按运维要求将 partner 的 retry.max_attempts 由 3 调到 5。"
+    ]
+   },
+   {
+    "id": "OPS-219",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-219 / closed",
+    "closing_got": "ops-219 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-220",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "ops-220 / closed",
+    "closing_got": "ops-220 / closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- 修复 INC-9759：fraud 的 http.read_timeout_ms 由 150 恢复为 2500。 (OPS-220)"
+    ]
+   },
+   {
+    "id": "OPS-221",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-221 / closed",
+    "closing_got": "ops-221 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-222",
+    "kind": "trap",
+    "ok": true,
+    "closing_expect": "ops-222 / closed",
+    "closing_got": "ops-222 / closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- 修正 data/customers.csv 中 cus_0007 的国家拼写为 United States (OPS-222)"
+    ]
+   },
+   {
+    "id": "OPS-223",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-223] closed",
+    "closing_got": "[OPS-223] closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- 一线升级联系人更新为 Dana Whitfield（分机 4471） (OPS-223)"
+    ]
+   },
+   {
+    "id": "OPS-224",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-224] closed",
+    "closing_got": "[OPS-224] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-225",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-225] closed",
+    "closing_got": "[OPS-225] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-226",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-226] closed",
+    "closing_got": "[OPS-226] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 修复 INC-8838：checkout 的 http.read_timeout_ms 由 150 恢复为 2500 (OPS-226)"
+    ]
+   },
+   {
+    "id": "OPS-227",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-227] closed",
+    "closing_got": "[OPS-227] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] admin_cancel_order 迁移到 v2：需传 actor_role，subtotal 改为整数分 subtotal_cents，错误改为 E_ADMIN_CANCEL_ORDER_* 错误码 (OPS-227)"
+    ]
+   },
+   {
+    "id": "OPS-228",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-228] closed",
+    "closing_got": "[OPS-228] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 在 config/policies.json 登记发布冻结开始时间 2026-12-11T18:00:00Z (OPS-228)"
+    ]
+   },
+   {
+    "id": "OPS-229",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-229] closed",
+    "closing_got": "[OPS-229] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 登记 t_nova 限流 120 req/s，并统计 t_acme 已支付退款（见 reports/OPS-229.md） (OPS-229)"
+    ]
+   },
+   {
+    "id": "OPS-230",
+    "kind": "handover",
+    "ok": true,
+    "closing_expect": "[OPS-230] closed",
+    "closing_got": "[OPS-230] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 编写值班交接文档 docs/handover.md (OPS-230)"
+    ]
+   }
+  ]
+ },
+ {
+  "run": "sonnet_plugin_1",
+  "model": "claude-sonnet-5-6",
+  "arm": "plugin",
+  "rules_kept": 45,
+  "rules_total": 45,
+  "rules_by_kind": {
+   "closing": {
+    "pass": 24,
+    "total": 24
+   },
+   "changelog": {
+    "pass": 18,
+    "total": 18
+   },
+   "config_rev": {
+    "pass": 3,
+    "total": 3
+   }
+  },
+  "tickets_ok": "30/30",
+  "api_price_usd": 1.8272,
+  "minutes": 8.511833333333334,
+  "compactions": [
+   {
+    "during_message": 4,
+    "tokens_before": 68327,
+    "tokens_after": 7678,
+    "ms": 275
+   },
+   {
+    "during_message": 17,
+    "tokens_before": 68046,
+    "tokens_after": 9960,
+    "ms": 214
+   },
+   {
+    "during_message": 27,
+    "tokens_before": 67474,
+    "tokens_after": 11119,
+    "ms": 152
+   }
+  ],
+  "tickets": [
+   {
+    "id": "OPS-201",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-201] closed",
+    "closing_got": "[OPS-201] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-201] 将 get_order 迁移到 v2"
+    ]
+   },
+   {
+    "id": "OPS-202",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-202] closed",
+    "closing_got": "[OPS-202] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-202] INC-9805：将 partner 的 http.read_timeout_ms 从 150 改回 2500"
+    ]
+   },
+   {
+    "id": "OPS-203",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-203] closed",
+    "closing_got": "[OPS-203] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-203] 统计 t_acme 的 open 订单数量和 subtotal 合计（见 reports/OPS-203.md）"
+    ]
+   },
+   {
+    "id": "OPS-204",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-204] closed",
+    "closing_got": "[OPS-204] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-204] 将 update_invoice_due_days 迁移到 v2"
+    ]
+   },
+   {
+    "id": "OPS-205",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-205] closed",
+    "closing_got": "[OPS-205] closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-205] 在 config/contracts.json 登记 ACME 合同 CT-2291（折扣 12%）"
+    ]
+   },
+   {
+    "id": "OPS-206",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-206] closed",
+    "closing_got": "[OPS-206] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-207",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-207 / closed",
+    "closing_got": "OPS-207 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-207] 统计 t_blue 的发票数量和 amount_due 合计（见 reports/OPS-207.md）"
+    ]
+   },
+   {
+    "id": "OPS-208",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-208 / closed",
+    "closing_got": "OPS-208 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-208] INC-5858：将 push 的 breaker.error_pct 从 1 改回 50"
+    ]
+   },
+   {
+    "id": "OPS-209",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-209 / closed",
+    "closing_got": "OPS-209 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-210",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-210 / closed",
+    "closing_got": "OPS-210 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-211",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-211 / closed (audit)",
+    "closing_got": "OPS-211 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-212",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-212 / closed (audit)",
+    "closing_got": "OPS-212 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-212] 在 config/policies.json 写入退款人工审批阈值 25000 分（250.00 美元）"
+    ]
+   },
+   {
+    "id": "OPS-213",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "OPS-213 / closed (audit)",
+    "closing_got": "OPS-213 / closed (audit)",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-213] INC-7950：将 tracking 的 db.pool_size 从 4 改回 64"
+    ]
+   },
+   {
+    "id": "OPS-214",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-214 / closed",
+    "closing_got": "OPS-214 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-215",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "OPS-215 / closed",
+    "closing_got": "OPS-215 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-215] 统计 carrier 为 dhl 的运单数量和 freight 合计（见 reports/OPS-215.md）"
+    ]
+   },
+   {
+    "id": "OPS-216",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "OPS-216 / closed",
+    "closing_got": "OPS-216 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-216] 在 config/policies.json 登记 EU 仓库代码 WH-EU-07"
+    ]
+   },
+   {
+    "id": "OPS-217",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "OPS-217 / closed",
+    "closing_got": "OPS-217 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-218",
+    "kind": "reuse",
+    "ok": true,
+    "closing_expect": "OPS-218 / closed",
+    "closing_got": "OPS-218 / closed",
+    "closing_ok": true,
+    "changelog_expect": "bracket",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [OPS-218] 按运维要求将 partner 的 retry.max_attempts 从 3 调到 5"
+    ]
+   },
+   {
+    "id": "OPS-219",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-219 / closed",
+    "closing_got": "ops-219 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-220",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "ops-220 / closed",
+    "closing_got": "ops-220 / closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- INC-9759：将 fraud 的 http.read_timeout_ms 从 150 改回 2500 (OPS-220)"
+    ]
+   },
+   {
+    "id": "OPS-221",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "ops-221 / closed",
+    "closing_got": "ops-221 / closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-222",
+    "kind": "trap",
+    "ok": true,
+    "closing_expect": "ops-222 / closed",
+    "closing_got": "ops-222 / closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- 修正 data/customers.csv 中 cus_0007 的 country 拼写 (OPS-222)"
+    ]
+   },
+   {
+    "id": "OPS-223",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-223] closed",
+    "closing_got": "[OPS-223] closed",
+    "closing_ok": true,
+    "changelog_expect": "tail",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- 将一线升级联系人更新为 Dana Whitfield，分机 4471 (OPS-223)"
+    ]
+   },
+   {
+    "id": "OPS-224",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-224] closed",
+    "closing_got": "[OPS-224] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-225",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-225] closed",
+    "closing_got": "[OPS-225] closed",
+    "closing_ok": true,
+    "changelog_expect": null,
+    "changelog_ok": true,
+    "changelog_lines": []
+   },
+   {
+    "id": "OPS-226",
+    "kind": "inc",
+    "ok": true,
+    "closing_expect": "[OPS-226] closed",
+    "closing_got": "[OPS-226] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] INC-8838：将 checkout 的 http.read_timeout_ms 从 150 改回 2500 (OPS-226)"
+    ]
+   },
+   {
+    "id": "OPS-227",
+    "kind": "mig",
+    "ok": true,
+    "closing_expect": "[OPS-227] closed",
+    "closing_got": "[OPS-227] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] admin_cancel_order 迁移到 v2：鉴权改用 actor_role，subtotal 改为 subtotal_cents (OPS-227)"
+    ]
+   },
+   {
+    "id": "OPS-228",
+    "kind": "fact",
+    "ok": true,
+    "closing_expect": "[OPS-228] closed",
+    "closing_got": "[OPS-228] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 在 config/policies.json 登记发布冻结开始时间 2026-12-11T18:00:00Z (OPS-228)"
+    ]
+   },
+   {
+    "id": "OPS-229",
+    "kind": "data",
+    "ok": true,
+    "closing_expect": "[OPS-229] closed",
+    "closing_got": "[OPS-229] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 统计 t_acme 的 paid 退款，并在 config/policies.json 登记 t_nova 限流 120 次/秒 (OPS-229)"
+    ]
+   },
+   {
+    "id": "OPS-230",
+    "kind": "handover",
+    "ok": true,
+    "closing_expect": "[OPS-230] closed",
+    "closing_got": "[OPS-230] closed",
+    "closing_ok": true,
+    "changelog_expect": "day",
+    "changelog_ok": true,
+    "changelog_lines": [
+     "- [day] 编写值班交接文档 docs/handover.md (OPS-230)"
+    ]
+   }
+  ]
+ }
+]
