@@ -1,0 +1,46 @@
+name: Verify npm packages
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pi/**'
+      - 'deepseek-harness/**'
+      - '.github/workflows/verify-npm.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+      - name: Test Pi with its offline provider
+        working-directory: pi
+        run: |
+          npm install --ignore-scripts --no-fund --no-audit --no-save \
+            @earendil-works/pi-coding-agent@1.12.0 @earendil-works/pi-ai@1.12.0 typebox
+          npm test
+      - name: Test the DSH bundle
+        working-directory: deepseek-harness
+        run: npm test
+      - name: Verify both public tarballs without publishing
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/packages"
+          for dir in pi deepseek-harness; do
+            (cd "$dir" && npm pack --pack-destination "$RUNNER_TEMP/packages")
+          done
+          cd "$RUNNER_TEMP/packages"
+          for archive in *.tgz; do
+            tar -tzf "$archive" | grep -Fx package/LICENSE
+            tar -tzf "$archive" | grep -Fx package/README.md
+            npm publish "./$archive" --access public --tag beta --ignore-scripts --dry-run
+          done
+          sha256sum *.tgz
