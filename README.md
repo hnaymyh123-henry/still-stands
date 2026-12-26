@@ -6,6 +6,8 @@ In a long session you change your mind: "from now on, do it this way". When the 
 
 still-stands does not summarize. It starts a fresh window that contains your messages word for word, a table of your current rules, the model's notes and the last few steps. The checkpoint needs no separate model call. In our Claude Code tests it usually took under a second.
 
+[**Try the interactive replay**](https://huggingface.co/spaces/0xmyh/still-stands) — Change a webhook rule, compact the simulated session, and see which words survive. No install or API key required.
+
 https://github.com/user-attachments/assets/c3d96b7a-2148-42fe-9113-dffc894e1c9a
 
 The idea in 56 seconds.
