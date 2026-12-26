@@ -44,6 +44,8 @@ pi install git:github.com/hnaymyh123-henry/still-stands
 
 [Download the DSH bundle](https://github.com/hnaymyh123-henry/still-stands/releases/tag/dsh-v0.1.0-beta.1), extract the .tgz and add its `package` directory via **Plugins → Add plugin**. Choose **Still Stands** in a new session. [Setup, source build and limits](deepseek-harness/).
 
+To build the [DeepSeek Harness plugin](deepseek-harness/cordis.patch.yml) from a checkout, run `node src/prepare-dsh.mjs ../still-stands-dsh` at the repository root. Use a new destination folder. The [build script](src/prepare-dsh.mjs) prints the path to select in **Plugins → Add plugin**.
+
 For Claude Code and Pi, start a new session and work as usual. Each folder has its own README with everything the plugin reads, runs and stores, its limits, and how to remove it.
 
 ## Does it help? It depends on the model
