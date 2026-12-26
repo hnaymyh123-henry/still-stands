@@ -17,9 +17,11 @@ Everything older stays in the session file, and the model can search it or read 
 ## Install
 
 ```bash
-pi install git:github.com/hnaymyh123-henry/still-stands      # install
-pi -e git:github.com/hnaymyh123-henry/still-stands           # or try it once
+pi -e git:github.com/hnaymyh123-henry/still-stands@pi-v0.2.0-beta.1       # try once
+pi install git:github.com/hnaymyh123-henry/still-stands@pi-v0.2.0-beta.1  # install
 ```
+
+Choose one command. In a fresh session, run `/still-stands` to see the current rules, notes and window usage. Omit `@pi-v0.2.0-beta.1` to follow the default branch.
 
 Remove it with `pi remove git:github.com/hnaymyh123-henry/still-stands`.
 
