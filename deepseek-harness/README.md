@@ -4,6 +4,10 @@ An **unofficial, opt-in coding preset** for DSH Web. When a long session is comp
 
 Imagine maintaining a billing integration. You tell the agent, “From now on, deduplicate webhooks by event ID, even across worker restarts.” After a long debugging session you ask for a second handler. You want that sentence to survive, including the word *even*. A tool's output or a skill reminder should never count as your instruction.
 
+[Try the browser replay](https://huggingface.co/spaces/0xmyh/still-stands) · [Download the Web beta](https://github.com/hnaymyh123-henry/still-stands/releases/tag/dsh-v0.1.0-beta.1)
+
+In the replay, edit the webhook correction and select five compactions. Try adding “only for this request” to the proposed quote. The plugin can still recover the original message, but it rejects the altered quote. This runs locally in your browser with scripted events.
+
 ## Install the beta
 
 Target: DSH Web with the 0.4.0 alpha preset and compaction APIs. Use the Node version required by your DSH distribution. This package relies on the host's own `@deepseek-ai/dsh-compaction-basic` service.
@@ -22,7 +26,7 @@ Tell the agent to register the webhook rule above, save a pending test in its no
 | --- | --- |
 | Search human, assistant and tool text | `recall({"query":"deduplicate"})` |
 | Read one original item | `recall({"id":"u12"})` |
-| Register a rule | `notes({"op":"rule","key":"dedup","source":"u12","quote":"deduplicate webhooks by event ID","text":"Deduplicate by event ID."})` |
+| Register a rule | `notes({"op":"rule","key":"dedup","source":"u12","quote":"deduplicate webhooks by event ID, even across worker restarts","text":"Deduplicate webhooks by event ID, including after worker restarts."})` |
 | End an existing rule | Use its key and a later source and quote, omitting text. |
 | Save a test | `notes({"op":"write","section":"todo","text":"Replay the same event after a worker restart."})` |
 | Inspect the current index | `notes({"op":"read"})` |
@@ -50,7 +54,7 @@ npm pack
 
 The build strips types from the shared Pi algorithms and copies the existing icon and license. No Pi installation is needed. Install the resulting tarball as above. The unbuilt source directory alone is incomplete.
 
-The offline demo shows a rule change surviving two checkpoints with simulated DSH events. The separate `npm run test:host` suite needs the DSH test services listed in [the CI workflow](https://github.com/hnaymyh123-henry/still-stands/blob/main/.github/workflows/deepseek-harness.yml). It uses real DSH sessions without a model adapter. Neither suite measures real-model compliance. The Claude Code benchmark in the parent README applies only to Claude Code.
+The offline demo shows a rule change surviving two checkpoints with simulated DSH events. The separate `npm run test:host` suite needs the DSH test services listed in [the CI workflow](https://github.com/hnaymyh123-henry/still-stands/blob/main/.github/workflows/deepseek-harness.yml). It runs real DSH sessions with a scripted local adapter for model responses. No external model is called. Neither suite measures real-model compliance. The Claude Code benchmark in the parent README applies only to Claude Code.
 
 [Report a problem](https://github.com/hnaymyh123-henry/still-stands/issues) with the DSH version, preset, trigger and a minimal redacted example. Please omit private session logs.
 
