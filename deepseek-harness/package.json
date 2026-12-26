@@ -1,0 +1,29 @@
+{
+  "name": "dsh-plugin-still-stands",
+  "version": "0.1.0-beta.1",
+  "description": "An opt-in DeepSeek Harness coding preset that preserves original user instructions across compactions.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hnaymyh123-henry/still-stands.git",
+    "directory": "deepseek-harness"
+  },
+  "keywords": ["deepseek-harness", "dsh-plugin", "compaction", "context-management"],
+  "type": "module",
+  "engines": { "node": "^24.22.3 || >=26.13.1", "dsh": ">=0.4.0-alpha.1 <0.5.0-0" },
+  "dsh": { "manifestVersion": 1, "bundle": { "patch": "./cordis.patch.yml" } },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": ["index.js", "session.js", "core/*.js", "locale/*.json", "cordis.patch.yml", "icon.png", "LICENSE", "README.md"],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs",
+    "test": "node build.mjs && node --test test/session.test.mjs",
+    "test:host": "node build.mjs && node --test test/host.test.mjs",
+    "demo": "node build.mjs && node test/demo.mjs"
+  }
+}

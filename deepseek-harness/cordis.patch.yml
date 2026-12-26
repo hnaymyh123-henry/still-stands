@@ -1,0 +1,50 @@
+# A separate coding preset. Leave the user's default and existing presets alone.
+- insert:
+    - id: preset-still-stands
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: still-stands
+        name: Still Stands
+        description: Keep original user instructions and quoted rules across compactions.
+        order: 10
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                You are a coding agent powered by the {{model}} model.
+                Use notes to save progress and open work before long operations.
+                Register a standing rule only when the user sets one. Use recall
+                to find its uN id and exact quote. Update or retire a rule when
+                the user changes it. Later user messages take precedence.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: still-stands
+                name: dsh-plugin-still-stands
+                config:
+                  retainTail: true
+                  quoteTokens: 0
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'

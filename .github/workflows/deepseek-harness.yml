@@ -1,0 +1,30 @@
+name: DeepSeek Harness
+on:
+  push:
+    paths: ['deepseek-harness/**', 'pi/src/core/**', '.github/workflows/deepseek-harness.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: deepseek-harness
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+      - run: npm test
+      - run: npm pack
+      - name: Install DSH test services without lifecycle scripts
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund \
+            @deepseek-ai/dsh-agent-loop-testkit@0.4.0-alpha.1 \
+            @deepseek-ai/dsh-compaction-basic@0.4.0-alpha.1 \
+            @deepseek-ai/dsh-token-meter@0.4.0-alpha.1 \
+            @deepseek-ai/dsh-llm@0.4.0-alpha.1
+      - run: npm run test:host
