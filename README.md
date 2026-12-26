@@ -34,11 +34,13 @@ claude plugin marketplace add hnaymyh123-henry/still-stands
 claude plugin install still-stands@still-stands
 ```
 
-**Pi** (beta):
+**Pi** ([0.2.0-beta.1 release and download](https://github.com/hnaymyh123-henry/still-stands/releases/tag/pi-v0.2.0-beta.1)):
 
 ```bash
-pi install git:github.com/hnaymyh123-henry/still-stands
+pi install git:github.com/hnaymyh123-henry/still-stands@pi-v0.2.0-beta.1
 ```
+
+Omit `@pi-v0.2.0-beta.1` to follow the default branch. To try the beta in a single session, replace `pi install` with `pi -e`.
 
 **DeepSeek Harness** (unofficial beta for DSH Web):
 
