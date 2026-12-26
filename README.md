@@ -1,10 +1,10 @@
 # still-stands
 
-**What you said still stands.** Keeps your own words when the context window fills up, instead of a summary of them. A plugin for Claude Code, and in beta for Pi.
+**What you said still stands.** Keeps your own words when the context window fills up, instead of a summary of them. Available for Claude Code, with betas for Pi and DeepSeek Harness.
 
 In a long session you change your mind: "from now on, do it this way". When the context window fills up, coding agents such as Claude Code and Pi ask a model to summarize the conversation. That summary can quietly turn "from now on" into "just this once".
 
-still-stands does not summarize. It starts a fresh window that contains your messages word for word, a table of your current rules, the model's notes and the last few steps. No model is called, so a compaction usually takes under a second.
+still-stands does not summarize. It starts a fresh window that contains your messages word for word, a table of your current rules, the model's notes and the last few steps. The checkpoint needs no separate model call. In our Claude Code tests it usually took under a second.
 
 https://github.com/user-attachments/assets/c3d96b7a-2148-42fe-9113-dffc894e1c9a
 
@@ -23,6 +23,7 @@ https://github.com/user-attachments/assets/18045492-6b5c-4202-bd5a-02552b235d57
 |---|---|---|
 | **Claude Code** | 0.2.1 | [`claude-code/`](claude-code/) |
 | **Pi** | beta, tested offline only | [`pi/`](pi/) |
+| **DeepSeek Harness** | 0.1.0-beta.1, opt-in Web preset | [`deepseek-harness/`](deepseek-harness/) |
 
 **Claude Code** (2.1.287 or later):
 
@@ -37,11 +38,15 @@ claude plugin install still-stands@still-stands
 pi install git:github.com/hnaymyh123-henry/still-stands
 ```
 
-Then start a new session and work as usual. Each folder has its own README with everything the plugin reads, runs and stores, its limits, and how to remove it.
+**DeepSeek Harness** (unofficial beta for DSH Web):
+
+[Download the DSH bundle](https://github.com/hnaymyh123-henry/still-stands/releases/tag/dsh-v0.1.0-beta.1), extract the .tgz and add its `package` directory via **Plugins → Add plugin**. Choose **Still Stands** in a new session. [Setup, source build and limits](deepseek-harness/).
+
+For Claude Code and Pi, start a new session and work as usual. Each folder has its own README with everything the plugin reads, runs and stores, its limits, and how to remove it.
 
 ## Does it help? It depends on the model
 
-These are measurements of the Claude Code plugin. The Pi version has not been run with a real model yet.
+These are measurements of the Claude Code plugin. Pi and DeepSeek Harness have no real-model benchmark here.
 
 We ran the same 30-ticket work session with and without the plugin. During the session the user changes the rules nine times, sometimes in passing. Then we counted how often Claude still followed the changed rules.
 
@@ -82,6 +87,8 @@ What these numbers do not show:
 Messages, scores of every run and the method are in [`claude-code/benchmark/`](claude-code/benchmark/).
 
 ## What a new window contains
+
+The outline below describes Claude Code and Pi. [The DSH preset](deepseek-harness/) uses its host’s own range selection and session log. It does not run Git or copy attachments. All variants have size limits.
 
 1. **Your messages, word for word**, in order.
 2. **A rules table.** The model registers each standing rule you set, change or end. Every row needs an exact quote from your message, and code checks it.
