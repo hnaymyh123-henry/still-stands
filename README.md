@@ -48,11 +48,11 @@ Omit `@pi-v0.2.0-beta.1` to follow the default branch. To try the beta in a sing
 
 To build the [DeepSeek Harness plugin](deepseek-harness/cordis.patch.yml) from a checkout, run `node src/prepare-dsh.mjs ../still-stands-dsh` at the repository root. Use a new destination folder. The [build script](src/prepare-dsh.mjs) prints the path to select in **Plugins → Add plugin**.
 
-For Claude Code and Pi, start a new session and work as usual. Each folder has its own README with everything the plugin reads, runs and stores, its limits, and how to remove it.
+For Claude Code and Pi, start a fresh session and run `/still-stands` to see the rules, notes and current window usage. Each folder has its own README with everything the plugin reads, runs and stores, its limits, and how to remove it.
 
 ## Does it help? It depends on the model
 
-These are measurements of the Claude Code plugin. Pi and DeepSeek Harness have no real-model benchmark here.
+The main comparison used the **Claude Code plugin v0.1.0**, a 100k-token window and 45 checks across nine rule changes per run. Pi and DeepSeek Harness have no real-model benchmark here.
 
 We ran the same 30-ticket work session with and without the plugin. During the session the user changes the rules nine times, sometimes in passing. Then we counted how often Claude still followed the changed rules.
 
@@ -69,7 +69,7 @@ We ran the same 30-ticket work session with and without the plugin. During the s
 
 We then gave Sonnet a longer session: 59 tickets, 16 rule changes, one run each. Again there was no difference: both followed all 164 changed rules and got all 59 tickets right, at about the same cost ($3.56 with the plugin, $3.65 without). Waiting for seven compactions took 1 second in total with the plugin and 5 minutes without.
 
-So if you use Sonnet, expect to save waiting time, not mistakes.
+In both Sonnet comparisons the scores tied. The difference we observed was time spent waiting for compaction.
 
 One real example from Haiku. The user wrote, in Chinese:
 
@@ -103,6 +103,10 @@ The outline below describes Claude Code and Pi. [The DSH preset](deepseek-harnes
 5. **The last few steps**, unchanged, so interrupted work can go on.
 
 Everything older stays in the session file, and the model can search it or read it word for word. The Claude Code plugin also carries over what is still active, such as plan mode and background commands; [its README](claude-code/README.md) has the full list.
+
+## Design influences
+
+[Freehand](https://microsoft.github.io/FreeHand/) lets the model manage its own conversation history. [Codex’s experimental context management](https://github.com/openai/codex/pull/42385) explored how notes and a fresh context window could work together. Both inspired Still Stands. We reserve space for your original words and check each registered quote against its source message.
 
 ## License
 
