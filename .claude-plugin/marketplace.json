@@ -2,5 +2,5 @@
   "name": "still-stands",
   "description": "Fresh context windows with your own words instead of a summary.",
   "owner": { "name": "hnaymyh123-henry" },
-  "plugins": [{ "name": "still-stands", "source": "./", "description": "Fresh context windows with your own words instead of a summary." }]
+  "plugins": [{ "name": "still-stands", "source": "./claude-code", "description": "Fresh context windows with your own words instead of a summary." }]
 }

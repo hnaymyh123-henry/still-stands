@@ -1,0 +1,16 @@
+{
+  "name": "pi-still-stands",
+  "version": "0.2.0-beta.1",
+  "description": "Pi extension (beta): instead of summarizing, start a fresh context window with your messages word for word, the model's own notes, a request log and the last steps. Everything older stays searchable.",
+  "type": "module",
+  "license": "MIT",
+  "author": { "name": "hnaymyh123-henry", "url": "https://github.com/hnaymyh123-henry" },
+  "homepage": "https://github.com/hnaymyh123-henry/still-stands/tree/main/pi",
+  "repository": { "type": "git", "url": "git+https://github.com/hnaymyh123-henry/still-stands.git", "directory": "pi" },
+  "keywords": ["pi-package", "pi-extension", "compaction", "context"],
+  "files": ["src", "README.md", "LICENSE"],
+  "pi": { "extensions": ["./src/index.ts"] },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=22.19.0" },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": "*", "typebox": "*" }
+}

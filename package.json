@@ -1,0 +1,10 @@
+{
+  "name": "still-stands-repository",
+  "version": "0.2.0-beta.1",
+  "private": true,
+  "description": "Lets Pi install the extension in ./pi straight from this repository. The Claude Code plugin does not use this file.",
+  "type": "module",
+  "license": "MIT",
+  "pi": { "extensions": ["./pi/src/index.ts"] },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": "*", "typebox": "*" }
+}
