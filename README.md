@@ -8,23 +8,9 @@ still-stands does not summarize. It starts a fresh window that contains your mes
 
 [**Try the interactive replay**](https://huggingface.co/spaces/0xmyh/still-stands) — Change a webhook rule, compact the simulated session, and see which words survive. No install or API key required.
 
-https://github.com/user-attachments/assets/424b8172-e1f1-4e8a-96f2-e52ccc55aa12
+https://github.com/user-attachments/assets/47d1376b-4ec7-43ea-a2e4-279b8aa5d1e0
 
-**Watch in 28 seconds** · Follow one correction through five scripted DeepSeek Harness compactions, then see the results of a separate [Claude Code test](claude-code/benchmark/).
-
-<details>
-<summary>Original Claude Code walkthrough (56 seconds)</summary>
-
-https://github.com/user-attachments/assets/c3d96b7a-2148-42fe-9113-dffc894e1c9a
-
-</details>
-
-<details>
-<summary>中文版视频</summary>
-
-https://github.com/user-attachments/assets/18045492-6b5c-4202-bd5a-02552b235d57
-
-</details>
+**Watch in 27 seconds** · See the original message come back after five scripted DeepSeek Harness compactions. The timing comparison at the end comes from a separate [Claude Code benchmark](claude-code/benchmark/).
 
 ## Install
 
