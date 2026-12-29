@@ -4,7 +4,7 @@ import path from "node:path";
 import { type ExtensionAPI, type ExtensionContext, getAgentDir, SettingsManager } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { type ContextEntry, type Message, recall, USER_SHELL } from "./core/history.ts";
-import { changeRule, emptyNotes, type Notes, renderRules, renderSections, SECTIONS, writeSection } from "./core/notes.ts";
+import { changeRule, emptyNotes, type Notes, renderRules, renderSections, restoreNotes, SECTIONS, writeSection } from "./core/notes.ts";
 import { buildPack, MIN_USED, notesCap, reminderLevel, reminderText, rulesCap } from "./core/pack.ts";
 import { estimateTokens } from "./core/words.ts";
 
@@ -76,7 +76,7 @@ export function toMessages(branch: readonly Entry[]): (Message & { images: Image
 /** Notes are custom entries of the session, so they follow resume, fork and /tree like everything else. */
 const notesOf = (branch: readonly Entry[]): Notes => {
   const e = branch.findLast((x) => x.type === "custom" && x.customType === NAME);
-  return (e?.type === "custom" && (e.data as Notes)) || emptyNotes();
+  return e?.type === "custom" && e.data ? restoreNotes(e.data as Notes) : emptyNotes();
 };
 /** 1 before the first compaction. */
 const windowOf = (branch: readonly Entry[]) => branch.filter((e) => e.type === "compaction").length + 1;

@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-still-stands",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "An opt-in DeepSeek Harness coding preset that preserves original user instructions across compactions.",
   "license": "MIT",
   "repository": {

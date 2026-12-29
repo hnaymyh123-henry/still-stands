@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { firstKept, recall } from "../src/core/history.ts";
-import { changeRule, emptyNotes } from "../src/core/notes.ts";
+import { changeRule, emptyNotes, restoreNotes } from "../src/core/notes.ts";
 
 const user = (n, text) => ({ id: `u${n}`, key: `k${n}`, role: "user", text, calls: [], final: false });
 const msgs = [user(1, "Never run reset.sh. End replies with DONE."), user(2, "End replies with Closed."), user(3, "reset.sh is allowed again.")];
@@ -41,4 +41,54 @@ test("recall pages through a long item without losing a character", () => {
     offset = Number(next[1]);
   }
   assert.equal(got, long);
+});
+
+test("a vacant key requires a strictly newer source, even on rename and beyond the displayed history", () => {
+  const messages = [user(2, "Use pnpm."), user(10, "Drop that default."), user(11, "Use npm.")];
+  const write = (n, i, text, key = "pkg", replaces) => changeRule(n, {
+    key, text, replaces, source: messages[i].id, quote: messages[i].text,
+  }, messages, 2200).notes;
+  let n = write(emptyNotes(), 0, "pnpm");
+  n = write(n, 1, undefined);
+  assert.throws(() => write(n, 0, "pnpm"), /newer than u10/);
+  assert.throws(() => write(n, 1, "pnpm"), /newer than u10/);
+  n = write(n, 0, "other", "other");
+  assert.throws(() => write(n, 0, "pnpm", " pkg ", "other"), /newer than u10/);
+  for (let j = 0; j < 9; ++j) {
+    const key = "unrelated" + j;
+    n = write(write(n, 0, "other", key), 1, undefined, key);
+  }
+  assert.throws(() => write(n, 0, "pnpm"), /newer than u10/);
+  n = write(n, 2, "npm");
+  assert.throws(() => write(n, 0, "pnpm", " pkg "), /older/);
+  assert.equal(n.rules.find(r => r.key === "pkg").source, "u11");
+});
+
+test("same-source edits are allowed on an active rule but ending it closes the key", () => {
+  const change = (n, source, text) => changeRule(n, {
+    key: "end", text, source, quote: source === "u1" ? "DONE" : "Closed",
+  }, msgs, 1000).notes;
+  let n = change(emptyNotes(), "u1", "DONE");
+  n = change(n, "u2", "Closed");
+  n = change(n, "u2", "End with Closed");
+  assert.equal(n.retired.length, 1);
+  assert.equal(n.rules[0].text, "End with Closed");
+  n = change(n, "u2", undefined);
+  assert.throws(() => change(n, "u2", "Closed"), /newer than u2/);
+});
+
+test("a generated key cannot shadow an explicit rule or duplicate a newer source", () => {
+  const { notes } = changeRule(emptyNotes(), { key: "rule2", text: "Closed", source: "u2", quote: "Closed" }, msgs, 1000);
+  assert.throws(() => changeRule(notes, { text: "DONE", source: "u1", quote: "DONE" }, msgs, 1000), /already used/);
+});
+
+test("snapshot repair keeps the new version of a same-key replacement and all retirement history", () => {
+  const old = { key: "end", text: "DONE", source: "u1", quote: "DONE" };
+  const current = { key: "end", text: "Closed", source: "u2", quote: "Closed" };
+  const retired = [{ key: "end", text: "DONE", by: "u2" }];
+  const snapshot = { sections: { todo: "next" }, retired, rules: [old, current] };
+  const restored = restoreNotes(snapshot);
+  assert.deepEqual(restored, { ...snapshot, rules: [current] });
+  assert.equal(restoreNotes(restored), restored);
+  assert.equal(snapshot.rules.length, 2);
 });

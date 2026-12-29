@@ -111,7 +111,7 @@ If your messages do not fit, the longest ones lose their middle first, so a shor
 
 ## Development
 
-The plugin is the `claude-code` folder of the [still-stands repository](https://github.com/hnaymyh123-henry/still-stands), which also holds a version for Pi. Run these from the repository root. Version 0.2.1 is 0.2.0 moved into that folder; the code is the same.
+The plugin is the `claude-code` folder of the [still-stands repository](https://github.com/hnaymyh123-henry/still-stands), which also holds a version for Pi. Run these from the repository root. Version 0.2.2 fixes stale rule registration after withdrawal.
 
 `core/` holds the logic and does not know Claude Code. `hooks/transcript.ts` reads the session file, `hooks/register.ts` connects everything to Claude Code.
 

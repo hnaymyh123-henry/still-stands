@@ -103,6 +103,35 @@ test('notes of a turn in which the program was closed come back from the session
   expect(await read()).toBe(text)
 })
 
+test('resume filters a stale saved rule before replaying an interrupted turn', async ($, on) => {
+  const { grow } = engine(on)
+  // Seed a snapshot from an older version which had let the withdrawn u1 rule back in.
+  const stale = {
+    window: 4, sections: { state: 'b.txt next' },
+    rules: [{ key: 'end', source: 'u1', quote: 'DONE', text: 'Use DONE' }],
+    retired: [{ key: 'end', by: 'u2', text: 'Use DONE' }],
+  }
+  on('state.set', { plugin: 'still-stands', key: 'saved' }, (_, e, next) => next(e.previous ? e : { ...e, value: stale }))
+  await $.session.start(start)
+  await $.tool.call({ tool: NOTES, op: 'write', text: 'b.txt next' } as any)
+  const read = await $.tool.call({ tool: NOTES, op: 'read' } as any)
+  expect((read as any).result).toContain('NO LONGER VALID: end')
+  expect((read as any).result).not.toContain('- end [')
+  // The last, interrupted turn tried to reuse the withdrawal itself as a source.
+  const input = { op: 'rule', key: 'end', source: 'u2', quote: 'end with KLAAR', text: 'Use DONE' }
+  grow(
+    { type: 'assistant', uuid: 'a3', parentUuid: 'p2', message: { id: 'm3', stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 'n1', name: NOTES, input }] } },
+    { type: 'user', uuid: 'r3', parentUuid: 'a3', message: { content: [{ type: 'tool_result', tool_use_id: 'n1', content: 'saved' }] } },
+  )
+  await $.session.start(start)
+  const pack = (await compact($)).messages[0].text
+  expect(pack).toContain('Context window 5')
+  expect(pack).toContain('b.txt next')
+  expect(pack).toContain('NO LONGER VALID: end')
+  expect(pack).not.toContain('- end [')
+  expect(((await $.tool.call({ tool: RECALL, id: 'u1' } as any)) as any).result).toContain('DONE')
+})
+
 test('searches side by side read the file once, and what is added later is still found', async ($, on) => {
   const { grow } = engine(on)
   await $.session.start(start)

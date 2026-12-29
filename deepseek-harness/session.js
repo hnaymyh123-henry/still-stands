@@ -1,5 +1,5 @@
 import { recall, requestLog, oneLine } from "./core/history.js";
-import { changeRule, emptyNotes, renderRules, renderSections, writeSection, SECTIONS } from "./core/notes.js";
+import { changeRule, emptyNotes, renderRules, renderSections, replayChange, writeSection, SECTIONS } from "./core/notes.js";
 import { buildBlock, estimateTokens, shorten } from "./core/words.js";
 
 const CAP = { notes: 3500, rules: 2200 };
@@ -75,7 +75,7 @@ export async function readSession(session, region, signal) {
       // Only a committed successful tool result counts. No mutable process
       // cache: resume, forks and failed calls replay from the same DSH log.
       if (tool === "notes" && !m.isError && meta.change) {
-        try { notes = update(notes, meta.change, messages).notes; }
+        try { notes = update(notes, replayChange(notes, meta.change), messages).notes; }
         catch { /* A partial region can lack the original user quote. */ }
       }
     }

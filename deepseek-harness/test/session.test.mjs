@@ -95,3 +95,48 @@ test("tools expose only supported JSON schema keywords and need a session", asyn
     await assert.rejects(t.execute({}, {}), /active DSH/);
   }
 });
+
+test("replay skips a stale registration committed by the beta, without losing user messages", async () => {
+  const f = fixture();
+  const set = { op: "rule", key: "pkg", source: "u0", quote: "Use pnpm by default.", text: "pnpm" };
+  const end = { op: "rule", key: "pkg", source: "u2", quote: "Drop the package manager default." };
+  f.add("user", set.quote);
+  await f.call("notes", set);
+  f.add("user", end.quote);
+  await f.call("notes", end);
+  await f.compact();
+  // Successful on beta.1, so this is stored in the log even on a later upgrade.
+  f.add("tool", 'Rule "pkg" registered.', "tool", {}, {
+    meta: { plugin: "still-stands/v1", tool: "notes", change: set },
+  });
+  const cp = await f.compact();
+  assert.match(cp, /NO LONGER VALID: pkg/);
+  assert.doesNotMatch(cp, /pkg \[u\d+\]/);
+  const g = fixture(structuredClone(f.events), [...f.nodes]);
+  assert.deepEqual((await g.state()).notes.rules, []);
+  for (const rule of [set, end]) {
+    assert.equal(await g.call("recall", { id: rule.source }), rule.quote);
+    await assert.rejects(g.call("notes", { ...rule, text: "pnpm" }), /newer than u2/);
+  }
+  const quote = "Use npm by default.";
+  const source = "u" + g.add("user", quote);
+  await g.call("notes", { ...set, source, quote, text: "npm" });
+  await g.compact();
+  const restored = fixture(structuredClone(g.events), [...g.nodes]);
+  assert.deepEqual((await restored.state()).notes.rules, [{ key: "pkg", source, quote, text: "npm" }]);
+  await assert.rejects(restored.call("notes", set), /older/);
+  assert.equal(await restored.call("recall", { id: set.source }), set.quote);
+  assert.deepEqual((await f.state()).notes.rules, []);
+
+  // An upgraded session may also have a later, legitimate replacement of
+  // the stale rule. Live calls must still reject a missing replacement target.
+  const legacy = fixture(structuredClone(f.events), [...f.nodes]);
+  const fresh = "Use npm by default.";
+  const change = { ...set, replaces: "pkg", quote: fresh, source: "u" + legacy.add("user", fresh), text: "npm" };
+  await assert.rejects(legacy.call("notes", change), /no rule/);
+  legacy.add("tool", 'Rule "pkg" registered.', "tool", {}, {
+    meta: { plugin: "still-stands/v1", tool: "notes", change },
+  });
+  assert.match(await legacy.compact(), /pkg .*: npm/);
+  assert.equal((await legacy.state()).notes.rules[0].source, change.source);
+});

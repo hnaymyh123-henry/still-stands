@@ -4,7 +4,7 @@ An **unofficial, opt-in coding preset** for DSH Web. When a long session is comp
 
 Imagine maintaining a billing integration. You tell the agent, “From now on, deduplicate webhooks by event ID, even across worker restarts.” After a long debugging session you ask for a second handler. You want that sentence to survive, including the word *even*. A tool's output or a skill reminder should never count as your instruction.
 
-[Try the browser replay](https://huggingface.co/spaces/0xmyh/still-stands) · [Download the Web beta](https://github.com/hnaymyh123-henry/still-stands/releases/tag/dsh-v0.1.0-beta.1)
+[Try the browser replay](https://huggingface.co/spaces/0xmyh/still-stands) · [Download the Web beta](https://github.com/hnaymyh123-henry/still-stands/releases/tag/dsh-v0.1.0-beta.2)
 
 In the replay, edit the webhook correction and select five compactions. Try adding “only for this request” to the proposed quote. The plugin can still recover the original message, but it rejects the altered quote. This runs locally in your browser with scripted events.
 
@@ -12,7 +12,7 @@ In the replay, edit the webhook correction and select five compactions. Try addi
 
 Target: DSH Web with the 0.4.0 alpha preset and compaction APIs. Use the Node version required by your DSH distribution. This package relies on the host's own `@deepseek-ai/dsh-compaction-basic` service.
 
-1. Download the **.tgz** from the [DSH beta release](https://github.com/hnaymyh123-henry/still-stands/releases/tag/dsh-v0.1.0-beta.1). Extract it with `tar -xzf dsh-plugin-still-stands-0.1.0-beta.1.tgz` in an empty directory.
+1. Download the **.tgz** from the [DSH beta release](https://github.com/hnaymyh123-henry/still-stands/releases/tag/dsh-v0.1.0-beta.2). Extract it with `tar -xzf dsh-plugin-still-stands-0.1.0-beta.2.tgz` in an empty directory.
 2. In DSH Web, open **Plugins → Add plugin** and select the absolute path of the extracted **package** folder. Confirm the bundle is enabled. Restart DSH if the profile requires it.
 3. Start a **new** session and select **Still Stands**. Standard remains available. This is a focused coding preset with the shell, file tools, project instructions, tasks and questions. It does not duplicate every Standard feature or change your existing presets.
 
@@ -30,6 +30,8 @@ Tell the agent to register the webhook rule above, save a pending test in its no
 | End an existing rule | Use its key and a later source and quote, omitting text. |
 | Save a test | `notes({"op":"write","section":"todo","text":"Replay the same event after a worker restart."})` |
 | Inspect the current index | `notes({"op":"read"})` |
+
+After a rule ends, reusing its key requires a user message later than the withdrawal. In upgraded sessions an old checkpoint can still show stale text until the next compaction. Use `notes({"op":"read"})` to inspect the rebuilt table.
 
 Replace example IDs with actual search results. IDs follow the DSH event sequence, so gaps are expected. Notes support `write` and `append` in `state`, `findings` and `todo`. Use one change per tool call. The model still has to notice the rule, register it correctly and follow it. A matching quote verifies provenance, not the interpretation.
 

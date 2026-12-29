@@ -17,11 +17,11 @@ Everything older stays in the session file, and the model can search it or read 
 ## Install
 
 ```bash
-pi -e git:github.com/hnaymyh123-henry/still-stands@pi-v0.2.0-beta.1       # try once
-pi install git:github.com/hnaymyh123-henry/still-stands@pi-v0.2.0-beta.1  # install
+pi -e git:github.com/hnaymyh123-henry/still-stands@pi-v0.2.0-beta.2       # try once
+pi install git:github.com/hnaymyh123-henry/still-stands@pi-v0.2.0-beta.2  # install
 ```
 
-Choose one command. In a fresh session, run `/still-stands` to see the current rules, notes and window usage. Omit `@pi-v0.2.0-beta.1` to follow the default branch.
+Choose one command. In a fresh session, run `/still-stands` to see the current rules, notes and window usage. Omit `@pi-v0.2.0-beta.2` to follow the default branch.
 
 Remove it with `pi remove git:github.com/hnaymyh123-henry/still-stands`.
 
@@ -53,7 +53,7 @@ If your messages do not fit, the longest ones lose their middle first, so a shor
 
 It reads the Pi session and Pi's compaction settings, and runs one command, `git status --short`, once per new window. It uses no network and makes no model calls of its own.
 
-Notes and rules are entries in Pi's session file. When Pi shortens a command's output, the complete text is copied to `<session>-outputs/` next to the session file, readable only by you. It can contain anything the command printed, and Pi does not remove the folder when you delete the session. Sessions that are not saved use Pi's temp file instead.
+Notes and rules are entries in Pi's session file. When Pi shortens a command's output, the complete text is copied to `<session>-outputs/` next to the session file. On POSIX the copy is set to mode `0600`. On Windows check access to the session directory. It can contain anything the command printed, and Pi does not remove the folder when you delete the session. Sessions that are not saved use Pi's temp file instead.
 
 ## Limits
 

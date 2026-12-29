@@ -21,6 +21,9 @@ test('replacing, ending, and not going back to an older message', async () => {
   n = changeRule(n, { replaces: 'reset', source: 'u3', quote: 'reset.sh is allowed again' }, msgs, 1000).notes
   expect(n.rules.map((r) => [r.key, r.text])).toEqual([['end', 'Closed']])
   expect(n.retired.map((r) => [r.key, r.by])).toEqual([['end', 'u2'], ['reset', 'u3']])
+  for (const [source, quote] of [['u1', 'Never run reset.sh'], ['u3', 'reset.sh is allowed again']] as const) {
+    expect(() => changeRule(n, { key: 'reset', text: 'no reset.sh', source, quote }, msgs, 1000)).toThrow(/newer than u3/)
+  }
   expect(() => changeRule(n, { replaces: 'nope', source: 'u3', quote: 'reset.sh' }, msgs, 1000)).toThrow(/there is no rule/)
 })
 

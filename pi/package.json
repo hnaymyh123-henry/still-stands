@@ -1,6 +1,6 @@
 {
   "name": "pi-still-stands",
-  "version": "0.2.0-beta.1",
+  "version": "0.2.0-beta.2",
   "description": "Pi extension (beta): instead of summarizing, start a fresh context window with your messages word for word, the model's own notes, a request log and the last steps. Everything older stays searchable.",
   "type": "module",
   "license": "MIT",

@@ -2,7 +2,7 @@
 // What a new window contains is decided in ../core, how the session file is read in ./transcript.ts.
 import type { EngineInterface, Register, SessionMessage } from 'claude-code'
 import { type ContextEntry, type Message, oneLine, recall } from '../core/history.ts'
-import { changeRule, type Notes, renderRules, renderSections, SECTIONS, type Section, writeSection } from '../core/notes.ts'
+import { changeRule, type Notes, renderRules, renderSections, replayChange, restoreNotes, SECTIONS, type Section, writeSection } from '../core/notes.ts'
 import { buildPack, isPack, keptFrom, notesCap, reminderLevel, reminderText, rulesCap } from '../core/pack.ts'
 import { estimateTokens } from '../core/words.ts'
 import type { Saved } from '../types'
@@ -94,9 +94,9 @@ async function catchUp($: EngineInterface): Promise<void> {
   const done = new Set([...session.rows.values()].flatMap((r) => r.results.filter((x) => !x.failed).map((x) => x.id)))
   const calls = session.messages.flatMap((m, at) => m.calls.flatMap((c) => (c.name === 'notes' && c.args.op !== 'read' && c.id && done.has(c.id) ? [{ id: c.id, args: c.args, at }] : [])))
   const known = calls.findIndex((c) => c.id === before.last), missed = before.last && known < 0 ? [] : calls.slice(known + 1)
-  let now = { ...before, window: Math.max(before.window, ...view.filter((m) => isPack(m.text)).map((m) => Number(m.text.match(/\d+/)?.[0]))) }
+  let now = { ...restoreNotes(before), window: Math.max(before.window, ...view.filter((m) => isPack(m.text)).map((m) => Number(m.text.match(/\d+/)?.[0]))) }
   for (const c of missed) {
-    try { now = { ...now, ...change(now, c.args, session.messages.slice(0, c.at), Infinity).notes, last: c.id } } catch { continue }
+    try { now = { ...now, ...change(now, replayChange(now, c.args), session.messages.slice(0, c.at), Infinity).notes, last: c.id } } catch { continue }
   }
   if (now.last !== before.last || now.window !== before.window) await $.state.set(SAVED, now, { ifVersion: version, lasts: 'transcript' })
   isCaughtUp = true
@@ -104,7 +104,7 @@ async function catchUp($: EngineInterface): Promise<void> {
 
 async function saved($: EngineInterface): Promise<Saved> {
   if (!isCaughtUp) try { await catchUp($) } catch (x) { $.ui.log(`the notes could not be compared with the session file: ${x}`) }
-  return (await $.state.get(SAVED)).value ?? NOTHING
+  return restoreNotes((await $.state.get(SAVED)).value ?? NOTHING)
 }
 
 interface Limits { usable: number; auto: boolean; used: number | undefined; window: number }

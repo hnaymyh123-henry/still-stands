@@ -192,6 +192,30 @@ test("rules table: a change replaces the rule in later windows; the replaced one
   assert.match(seen, /NO LONGER VALID: changelog .*ended by u3/);
 });
 
+test("resume drops a stale saved rule but keeps a replacement made at the same source as its retirement", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pwn-s-"));
+  const a = await open({ sessionManager: SessionManager.create(dir, dir), act: () => fauxAssistantMessage([fauxText("ok")]) });
+  await a.prompt("Use pnpm and end with DONE.");
+  await a.prompt("Drop the package manager default and end with KLAAR.");
+  a.sessionManager.appendCustomEntry("still-stands", {
+    sections: { state: "ready" },
+    rules: [{ key: "pkg", source: "u1", quote: "pnpm", text: "pnpm" }, { key: "end", source: "u2", quote: "KLAAR", text: "KLAAR" }],
+    retired: [{ key: "pkg", by: "u2", text: "pnpm" }, { key: "end", by: "u2", text: "DONE" }],
+  });
+  const b = await open({ sessionManager: SessionManager.open(a.sessionManager.getSessionFile()), act: (_m, n) => [
+    call("notes", { op: "read" }),
+    call("notes", { op: "rule", key: "pkg", source: "u1", quote: "pnpm", text: "pnpm" }),
+    fauxAssistantMessage([fauxText("ok")]),
+  ][n] });
+  await b.prompt("Check the rules.");
+  const notes = text(b.requests[1].at(-1));
+  assert.doesNotMatch(notes, /- pkg \[/);
+  assert.match(notes, /NO LONGER VALID: pkg/);
+  assert.match(notes, /- end \[u2\]: KLAAR/);
+  assert.match(notes, /ready/);
+  assert.match(text(b.requests[2].at(-1)), /newer than u2/);
+});
+
 test("messages removed through a context edit do not come back, and the numbers of the others do not move", async () => {
   const s = await open({ act: worker });
   await s.prompt("secret pasted by mistake");
@@ -213,7 +237,9 @@ test("output that Pi shortened: recall finds and reads the missing part, also af
   const result = a.requests[1].at(-1), saved = text(result).match(/Full output: ([^\]\s]+)/)[1];
   assert.ok(!text(result).includes("NEEDLE-77"));
   assert.ok(saved.startsWith(dir), saved);
-  assert.equal(fs.statSync(saved).mode & 0o777, 0o600);
+  // Windows exposes the read-only attribute, not POSIX group/other bits.
+  if (process.platform === "win32") fs.accessSync(saved, fs.constants.R_OK | fs.constants.W_OK);
+  else assert.equal(fs.statSync(saved).mode & 0o777, 0o600);
   fs.rmSync(path.join(os.tmpdir(), path.basename(saved)));
   const b = await open({ act: (_m, n) => [
     call("recall", { query: "needle-77" }), call("recall", { id: "r1", grep: "NEEDLE" }), call("recall", { id: "r1" }), fauxAssistantMessage([fauxText("ok")]),

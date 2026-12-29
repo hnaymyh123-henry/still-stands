@@ -16,9 +16,9 @@ https://github.com/user-attachments/assets/47d1376b-4ec7-43ea-a2e4-279b8aa5d1e0
 
 | | Status | Folder |
 |---|---|---|
-| **Claude Code** | 0.2.1 | [`claude-code/`](claude-code/) |
-| **Pi** | beta, tested offline only | [`pi/`](pi/) |
-| **DeepSeek Harness** | 0.1.0-beta.1, opt-in Web preset | [`deepseek-harness/`](deepseek-harness/) |
+| **Claude Code** | 0.2.2 | [`claude-code/`](claude-code/) |
+| **Pi** | 0.2.0-beta.2, tested offline only | [`pi/`](pi/) |
+| **DeepSeek Harness** | 0.1.0-beta.2, opt-in Web preset | [`deepseek-harness/`](deepseek-harness/) |
 
 **Claude Code** (2.1.287 or later):
 
@@ -27,21 +27,25 @@ claude plugin marketplace add hnaymyh123-henry/still-stands
 claude plugin install still-stands@still-stands
 ```
 
-**Pi** ([0.2.0-beta.1 release and download](https://github.com/hnaymyh123-henry/still-stands/releases/tag/pi-v0.2.0-beta.1)):
+**Pi** ([0.2.0-beta.2 release and download](https://github.com/hnaymyh123-henry/still-stands/releases/tag/pi-v0.2.0-beta.2)):
 
 ```bash
-pi install git:github.com/hnaymyh123-henry/still-stands@pi-v0.2.0-beta.1
+pi install git:github.com/hnaymyh123-henry/still-stands@pi-v0.2.0-beta.2
 ```
 
-Omit `@pi-v0.2.0-beta.1` to follow the default branch. To try the beta in a single session, replace `pi install` with `pi -e`.
+Omit `@pi-v0.2.0-beta.2` to follow the default branch. To try the beta in a single session, replace `pi install` with `pi -e`.
 
 **DeepSeek Harness** (unofficial beta for DSH Web):
 
-[Download the DSH bundle](https://github.com/hnaymyh123-henry/still-stands/releases/tag/dsh-v0.1.0-beta.1), extract the .tgz and add its `package` directory via **Plugins → Add plugin**. Choose **Still Stands** in a new session. [Setup, source build and limits](deepseek-harness/).
+[Download the DSH bundle](https://github.com/hnaymyh123-henry/still-stands/releases/tag/dsh-v0.1.0-beta.2), extract the .tgz and add its `package` directory via **Plugins → Add plugin**. Choose **Still Stands** in a new session. [Setup, source build and limits](deepseek-harness/).
 
 To build the [DeepSeek Harness plugin](deepseek-harness/cordis.patch.yml) from a checkout, run `node src/prepare-dsh.mjs ../still-stands-dsh` at the repository root. Use a new destination folder. The [build script](src/prepare-dsh.mjs) prints the path to select in **Plugins → Add plugin**.
 
 For Claude Code and Pi, start a fresh session and run `/still-stands` to see the rules, notes and current window usage. Each folder has its own README with everything the plugin reads, runs and stores, its limits, and how to remove it.
+
+### Withdrawing a rule
+
+Ask the agent to drop a rule, then check the rules table. Once the withdrawal is registered, the agent needs a **later user message** to set that key again. The original message remains available through `recall`. A quote can still be interpreted incorrectly, and temporary exceptions do not expire automatically.
 
 ## Does it help? It depends on the model
 
