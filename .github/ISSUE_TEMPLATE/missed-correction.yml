@@ -1,0 +1,44 @@
+name: Missed correction
+description: Show what the agent did after a correction or compaction.
+title: "[Correction] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. Use a small synthetic example or redact private details. Omit session logs, account identifiers, private paths, tokens and personal data.
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where did it happen?
+      options:
+        - Claude Code
+        - Pi
+        - DeepSeek Harness Web
+        - Browser replay
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Host, plugin and model versions, if known
+      placeholder: e.g. Pi 1.12.0, Still Stands 0.2.0-beta.2, scripted provider
+  - type: textarea
+    id: correction
+    attributes:
+      label: What did you tell the agent, and when should it apply?
+      description: Include a short redacted instruction and any later change or exception.
+    validations:
+      required: true
+  - type: textarea
+    id: actions
+    attributes:
+      label: What did you expect, and what happened on the first attempt?
+      description: Include the smallest steps to reproduce. Mention any compaction, restart, hints or repairs.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What could you verify?
+      description: Was the original text retrievable? Which rule was active? What action did you observe? Mark anything you could not check as unknown.

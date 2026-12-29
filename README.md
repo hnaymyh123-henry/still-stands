@@ -1,12 +1,14 @@
 # still-stands
 
-**What you said still stands.** Keeps your own words when the context window fills up, instead of a summary of them. Available for Claude Code, with betas for Pi and DeepSeek Harness.
+**What you said still stands.** Keep your exact instructions and corrections available after context compaction. Available for Claude Code, with betas for Pi and DeepSeek Harness Web.
 
-In a long session you change your mind: "from now on, do it this way". When the context window fills up, coding agents such as Claude Code and Pi ask a model to summarize the conversation. That summary can quietly turn "from now on" into "just this once".
+[**Try the replay**](https://huggingface.co/spaces/0xmyh/still-stands) · [Install](#install) · [Claude Code results](#does-it-help-it-depends-on-the-model) · [Report a missed correction](https://github.com/hnaymyh123-henry/still-stands/issues/new?template=missed-correction.yml)
 
-still-stands does not summarize. It starts a fresh window that contains your messages word for word, a table of your current rules, the model's notes and the last few steps. The checkpoint needs no separate model call. In our Claude Code tests it usually took under a second.
+“Deduplicate events by ID **across restarts**.” Lose the last two words and an in-memory cache looks like a reasonable solution. It passes a quick test and fails when the worker restarts.
 
-[**Try the interactive replay**](https://huggingface.co/spaces/0xmyh/still-stands) — Change a webhook rule, compact the simulated session, and see which words survive. No install or API key required.
+Still Stands builds a checkpoint locally with your messages, the agent’s working notes and a table of standing rules. It checks each rule’s quote against a user message. Older text outside the checkpoint budget stays searchable with `recall`. The agent can still misunderstand when a rule applies.
+
+Try adding words to the quote in the browser replay. No install, account or API key required.
 
 https://github.com/user-attachments/assets/47d1376b-4ec7-43ea-a2e4-279b8aa5d1e0
 
@@ -46,6 +48,10 @@ For Claude Code and Pi, start a fresh session and run `/still-stands` to see the
 ### Withdrawing a rule
 
 Ask the agent to drop a rule, then check the rules table. Once the withdrawal is registered, the agent needs a **later user message** to set that key again. The original message remains available through `recall`. A quote can still be interpreted incorrectly, and temporary exceptions do not expire automatically.
+
+### What happens when the right words lead to the wrong action?
+
+[Run the decision checks](deepseek-harness/benchmark/) to see how a valid quote can lose its scope and how two identical final states can hide different actions. These are scripted examples. The model results below come from a separate experiment.
 
 ## Does it help? It depends on the model
 
