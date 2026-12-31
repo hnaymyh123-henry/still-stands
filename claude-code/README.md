@@ -19,6 +19,10 @@ Needs Claude Code 2.1.287 or later. Tested with 2.1.354 and 2.1.355 on Windows 1
 
 ## Does it help? It depends on the model
 
+[See the 12-session follow-up](https://huggingface.co/datasets/0xmyh/still-stands-instruction-retention) for Claude Code 0.2.2 and DeepSeek Harness beta.2. With the history file explicitly available, Haiku 5.5 passed 122/135 changed-rule checks with built-in Claude Code and 132/135 with the plugin. Nine of the ten extra passes came from a single format change. The earlier tests below used a different setup.
+
+### Earlier Claude Code results
+
 We ran the same 30-ticket work session with and without the plugin. During the session the user changes the rules nine times, sometimes in passing. Then we counted how often Claude still followed the changed rules.
 
 ![Changed rules followed, out of 45. Haiku 5.5: 45, 43 and 40 with the plugin, 30, 27 and 31 with built-in compaction. Sonnet 5.6: 45 with both, one run each.](docs/results.png)
@@ -30,7 +34,7 @@ We ran the same 30-ticket work session with and without the plugin. During the s
 | Sonnet 5.6, still-stands | 1 | 45 | 30 | under 1 s | $1.83 |
 | Sonnet 5.6, built-in | 1 | 45 | 30 | 30 to 49 s | $2.07 |
 
-**On Haiku the plugin was clearly better. On Sonnet both were perfect**, so there the only visible gain was the shorter wait. The difference is in who writes the summary: Sonnet copied the user's rules into each summary word for word, Haiku rephrased them every time.
+In this first comparison, Haiku scored higher with the plugin. Sonnet tied on accuracy and spent less time waiting for compaction.
 
 We then gave Sonnet a longer session: 59 tickets, 16 rule changes, one run each. Again there was no difference: both followed all 164 changed rules and got all 59 tickets right, at about the same cost ($3.56 with the plugin, $3.65 without). Waiting for seven compactions took 1 second in total with the plugin and 5 minutes without.
 
@@ -55,7 +59,7 @@ What these numbers do not show:
 - Few runs, two similar tasks, Windows only. Opus was not tested.
 - The plugin keeps your words in view. It cannot make the model read them correctly: with the plugin, Haiku still missed 7 of 135.
 
-Messages, scores of every run and the method are in [`benchmark/`](benchmark/).
+The earlier messages, scores and method are in [`benchmark/`](benchmark/).
 
 ## What a new window contains
 

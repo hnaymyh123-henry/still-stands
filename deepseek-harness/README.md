@@ -56,7 +56,9 @@ npm pack
 
 The build strips types from the shared Pi algorithms and copies the existing icon and license. No Pi installation is needed. Install the resulting tarball as above. The unbuilt source directory alone is incomplete.
 
-The offline demo shows a rule change surviving two checkpoints with simulated DSH events. The separate `npm run test:host` suite needs the DSH test services listed in [the CI workflow](https://github.com/hnaymyh123-henry/still-stands/blob/main/.github/workflows/deepseek-harness.yml). It runs real DSH sessions with a scripted local adapter for model responses. No external model is called. Neither suite measures real-model compliance. The Claude Code benchmark in the parent README applies only to Claude Code.
+The offline demo shows a rule change surviving two checkpoints with simulated DSH events. The separate `npm run test:host` suite needs the DSH test services listed in [the CI workflow](https://github.com/hnaymyh123-henry/still-stands/blob/main/.github/workflows/deepseek-harness.yml). It runs real DSH sessions with a scripted local adapter for model responses. No external model is called. Neither suite measures real-model compliance.
+
+In a separate [Haiku 5.5 evaluation](https://huggingface.co/datasets/0xmyh/still-stands-instruction-retention), DSH with the built-in engine scored 83/90 tasks and 128/135 changed-rule checks. With beta.2 it scored 89/90 and 133/135. All six extra task passes were migrations. Accepting either case on three ambiguous closing lines reduces the rule difference to one check. Each condition used three sessions on one sequence. DSH ran the agent loop and compaction engine with Claude CLI as the model transport. The evaluation did not exercise the Web UI.
 
 [Report a problem](https://github.com/hnaymyh123-henry/still-stands/issues) with the DSH version, preset, trigger and a minimal redacted example. Please omit private session logs.
 
